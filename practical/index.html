@@ -379,6 +379,7 @@ top:0;
 <a href="#exp9">Exp. 9</a>
 <a href="#exp10">Exp. 10</a>
 <a href="#exp11">Exp. 11</a>
+<a href="#exp12">Exp. 12</a>
 
 <hr style="margin:14px 0;">
 
@@ -435,7 +436,7 @@ Department of First Year Engineering
 <tr><td>9</td><td><a href="#exp9">Experiment 9 — Measure Amplitude, Frequency, Time Period &amp; Vpp of LC Filter Circuit</a></td><td>2</td><td><span class="status-badge open">Available</span></td></tr>
 <tr><td>10</td><td><a href="#exp10">Experiment 10 — Measure Amplitude, Frequency, Time Period &amp; Vpp of CLC Filter Circuit</a></td><td>2</td><td><span class="status-badge open">Available</span></td></tr>
 <tr><td>11</td><td><a href="#exp11">Experiment 11 — Verify Logic Gates and Interpret Truth Tables (AND, NOT, NAND, NOR, EX-OR &amp; EX-NOR)</a></td><td>2</td><td><span class="status-badge open">Available</span></td></tr>
-<tr><td>12</td><td>Study the 8085 Microprocessor: Block Diagram, Pin Diagram &amp; Applications</td><td>2</td><td><span class="status-badge closed">Not Added</span></td></tr>
+<tr><td>12</td><td><a href="#exp12">Experiment 12 — Study of 8085 Microprocessor: Architecture, Block Diagram, Pin Diagram and Applications</a></td><td>2</td><td><span class="status-badge open">Available</span></td></tr>
 <tr><td>13</td><td>Write an ALP to Add, Subtract &amp; Multiply Two 8-bit Numbers</td><td>2</td><td><span class="status-badge closed">Not Added</span></td></tr>
 <tr><td>14</td><td>Find 1's &amp; 2's Complement of an 8-bit Number</td><td>2</td><td><span class="status-badge closed">Not Added</span></td></tr>
 </tbody>
@@ -470,6 +471,7 @@ Department of First Year Engineering
 <button type="button" class="exp-tab-btn" data-exp="9" onclick="location.hash='exp9'">Experiment 9</button>
 <button type="button" class="exp-tab-btn" data-exp="10" onclick="location.hash='exp10'">Experiment 10</button>
 <button type="button" class="exp-tab-btn" data-exp="11" onclick="location.hash='exp11'">Experiment 11</button>
+<button type="button" class="exp-tab-btn" data-exp="12" onclick="location.hash='exp12'">Experiment 12</button>
 </div>
 
 <!-- ============ EXPERIMENT 1 PANEL ============ -->
@@ -1797,6 +1799,99 @@ Department of First Year Engineering
 <p>Record the inputs entered, the output entered and the remark given by Simulator 2 for each gate. Take a printout of the truth table from the simulator for each gate (AND, NOT, NAND, NOR, Ex-OR and Ex-NOR) using the "Print" option, and attach the printouts here as the observation for this experiment.</p>
 
 <h3>8. Result / Conclusion</h3>
+<p>Based on the above observations, write your conclusion.</p>
+
+</div>
+
+<div class="exp-tab-panel" id="exp12">
+
+<h2>Experiment No. 12 — Study of 8085 Microprocessor: Architecture, Block Diagram, Pin Diagram and Applications</h2>
+
+<h3>1. Aim</h3>
+<p>To study the architecture, block diagram, pin diagram, signals and applications of the 8085 microprocessors.</p>
+
+<h3>2. Practical Significance</h3>
+<p>The 8085 is a classic 8-bit microprocessor that is widely used to teach how a processor is organised and how it communicates with memory and input/output devices through its address, data and control buses. Knowing its internal blocks, registers, pins and signals is the foundation for interfacing memory and peripheral devices and for writing assembly language programs. Through this experiment, the student will identify the functional units of the 8085, understand the function of each of its 40 pins, and relate them to the 8085 trainer kit.</p>
+
+<h3>3. Objectives</h3>
+<ul>
+<li>To understand the functions of the main blocks of the 8085: ALU, accumulator, flag register, register array, instruction decoder, and timing and control unit.</li>
+<li>To study the flag register of the 8085 and the meaning of each flag.</li>
+<li>To study the 40-pin diagram of the 8085 and the function of each signal.</li>
+<li>To identify the address bus, data bus, control signals, interrupt signals and power supply pins.</li>
+<li>To study the interrupt structure and the serial I/O lines of the 8085.</li>
+<li>To list some applications of microprocessor-based systems.</li>
+</ul>
+
+<h3>4. Theory</h3>
+
+<h4>4.1 Introduction</h4>
+<p>The Intel 8085 is an 8-bit microprocessor housed in a 40-pin package and operating from a single +5 V supply. It has an 8-bit data bus, so it handles 8 bits of data at a time. It has a 16-bit address bus, so it can address 2<sup>16</sup> = 65,536 memory locations, i.e. 64 kilobytes of memory.</p>
+<p>To save pins, the lower eight address lines are multiplexed with the eight data lines (AD<sub>7</sub>–AD<sub>0</sub>). The ALE signal is used to separate the address from the data. The 8085 also has an on-chip clock generator, five hardware interrupt inputs and a serial input and output line.</p>
+
+<h4>4.2 Functional Units of the 8085 (Block Diagram)</h4>
+<p>The block diagram of the 8085 is shown in Fig. 12.1. Its main units are described below.</p>
+<ul>
+<li><b>Arithmetic Logic Unit (ALU):</b> performs arithmetic operations (such as addition, subtraction, increment and decrement) and logical operations (such as AND, OR, XOR, complement, compare and rotate) on 8-bit data. The data comes from the accumulator and from the temporary register.</li>
+<li><b>Accumulator (A):</b> an 8-bit register that holds one of the operands of an operation and receives the result.</li>
+<li><b>Temporary register:</b> an 8-bit register, not accessible to the programmer, that holds the second operand during an ALU operation.</li>
+<li><b>Flag register (flag flip-flops):</b> five flip-flops that indicate the condition of the result of the last arithmetic or logical operation (see Section 4.3).</li>
+<li><b>Register array:</b> general purpose registers B, C, D, E, H and L (8 bits each), which can be used singly or as the 16-bit pairs BC, DE and HL; the temporary registers W and Z (not accessible to the programmer); the 16-bit Stack Pointer (SP); the 16-bit Program Counter (PC), which holds the address of the next instruction; and the increment/decrement address latch.</li>
+<li><b>Instruction register and instruction decoder:</b> the instruction fetched from memory is placed in the instruction register and decoded by the instruction decoder, and the machine cycle encoder generates the signals needed to execute it.</li>
+<li><b>Timing and control unit:</b> generates the timing and control signals (RD&#773;, WR&#773;, ALE, IO/M&#773;, S<sub>0</sub>, S<sub>1</sub> and others) that synchronise all the operations. The on-chip clock generator is also a part of it.</li>
+<li><b>Interrupt control and serial I/O control:</b> handle the five interrupt inputs and the serial data lines SID and SOD.</li>
+<li><b>Address buffer and data/address buffer:</b> drive the higher-order address bus (A<sub>15</sub>–A<sub>8</sub>) and the multiplexed lower-order address/data bus (AD<sub>7</sub>–AD<sub>0</sub>).</li>
+</ul>
+<img class="fig-img" style="max-width:700px" src="../assets/images/practical/exp12-block-diagram.png" alt="Block diagram of the 8085 microprocessor showing ALU, accumulator, temporary register, flag flip-flops, register array, instruction register and decoder, timing and control unit, interrupt control, serial I/O control, address buffer and data/address buffer connected by the 8-bit internal bus">
+<p class="fig-caption">Fig. 12.1 – Block diagram of the 8085 microprocessor</p>
+
+<h4>4.3 Flag Register</h4>
+<p>The ALU includes five flip-flops, called flags, which are set (1) or reset (0) according to the result of an operation. They are placed in an 8-bit flag register, also known as the Program Status Word (PSW) register, as shown in Table 12.1. The bits marked X are not used.</p>
+<table class="info-table">
+<tr><th colspan="8">Table 12.1 – Flag Register of the 8085</th></tr>
+<tr><th>D<sub>7</sub></th><th>D<sub>6</sub></th><th>D<sub>5</sub></th><th>D<sub>4</sub></th><th>D<sub>3</sub></th><th>D<sub>2</sub></th><th>D<sub>1</sub></th><th>D<sub>0</sub></th></tr>
+<tr><td>S</td><td>Z</td><td>X</td><td>AC</td><td>X</td><td>P</td><td>X</td><td>CY</td></tr>
+</table>
+<ul>
+<li><b>S (Sign flag, D<sub>7</sub>):</b> set if bit D<sub>7</sub> of the result is 1, i.e. the result is negative.</li>
+<li><b>Z (Zero flag, D<sub>6</sub>):</b> set if the result is zero.</li>
+<li><b>AC (Auxiliary Carry flag, D<sub>4</sub>):</b> set if there is a carry out of bit D<sub>3</sub> into bit D<sub>4</sub>, i.e. from the lower nibble to the upper nibble.</li>
+<li><b>P (Parity flag, D<sub>2</sub>):</b> set if the result has an even number of 1s (even parity).</li>
+<li><b>CY (Carry flag, D<sub>0</sub>):</b> set if there is a carry out of, or a borrow into, the most significant bit during an arithmetic operation.</li>
+</ul>
+
+<h4>4.4 Pin Diagram and Signals</h4>
+<p>The pin diagram of the 8085A is shown in Fig. 12.2 and the signals are grouped and described in Table 12.2.</p>
+<img class="fig-img" style="max-width:420px" src="../assets/images/practical/exp12-pin-diagram.png" alt="40-pin DIP pin diagram of the 8085A microprocessor with pins 1 to 20 on the left side and pins 21 to 40 on the right side, arrows showing the direction of each signal">
+<p class="fig-caption">Fig. 12.2 – Pin diagram of the 8085A microprocessor (arrows show the direction of the signals)</p>
+<table class="info-table">
+<tr><th colspan="3">Table 12.2 – Signals of the 8085</th></tr>
+<tr><th>Signal Group</th><th>Pins (Pin No.)</th><th>Function</th></tr>
+<tr><td>Address bus</td><td>A<sub>15</sub>–A<sub>8</sub> (28–21)</td><td>Higher-order eight bits of the 16-bit address. They are unidirectional outputs.</td></tr>
+<tr><td>Address / data bus</td><td>AD<sub>7</sub>–AD<sub>0</sub> (19–12)</td><td>Multiplexed bus. It carries the lower-order eight address bits at the start of a machine cycle and then carries the data.</td></tr>
+<tr><td>Control</td><td>ALE (30), RD&#773; (32), WR&#773; (31)</td><td>ALE goes high when AD<sub>7</sub>–AD<sub>0</sub> carries an address, so that it can be latched. RD&#773; (active low) indicates that the selected memory or I/O device is to be read. WR&#773; (active low) indicates that the data on the bus is to be written into the selected memory or I/O location.</td></tr>
+<tr><td>Status</td><td>IO/M&#773; (34), S<sub>1</sub> (33), S<sub>0</sub> (29)</td><td>Identify the nature of the operation, such as memory or I/O access, read or write, and opcode fetch.</td></tr>
+<tr><td>Interrupts</td><td>TRAP (6), RST 7.5 (7), RST 6.5 (8), RST 5.5 (9), INTR (10), INTA&#773; (11)</td><td>Five interrupt inputs. INTA&#773; is the output with which the 8085 acknowledges an INTR interrupt.</td></tr>
+<tr><td>DMA</td><td>HOLD (39), HLDA (38)</td><td>HOLD is an input by which another master requests the use of the address and data buses. HLDA is the output that acknowledges the request.</td></tr>
+<tr><td>Reset and ready</td><td>RESET IN&#773; (36), RESET OUT (3), READY (35)</td><td>RESET IN&#773; (active low) resets the microprocessor. RESET OUT is used to reset the connected devices. READY is used by a slow memory or peripheral to make the microprocessor wait.</td></tr>
+<tr><td>Clock</td><td>X1, X2 (1, 2), CLK OUT (37)</td><td>A crystal (or an RC / LC network) is connected between X1 and X2 to set the frequency of the internal clock generator, which is half of the crystal frequency. CLK OUT is the system clock for the other devices connected to the microprocessor.</td></tr>
+<tr><td>Serial I/O</td><td>SID (5), SOD (4)</td><td>SID is the serial input line; its data is loaded into the accumulator (bit D<sub>7</sub>) when the RIM instruction is executed. SOD is the serial output line; it is set according to the SIM instruction.</td></tr>
+<tr><td>Power supply</td><td>V<sub>CC</sub> (40), V<sub>SS</sub> (20)</td><td>V<sub>CC</sub> is the +5 V supply and V<sub>SS</sub> is the ground.</td></tr>
+</table>
+
+<h3>5. Applications</h3>
+<p>Microprocessor-based systems like those built around the 8085 are used in:</p>
+<ul>
+<li>Microprocessor trainer kits and laboratories for learning programming and interfacing.</li>
+<li>Traffic light controllers and simple industrial controllers (temperature, speed and stepper motor control).</li>
+<li>Digital instruments and medical instruments, for example to measure and display temperature and blood pressure.</li>
+<li>Data acquisition and accounting systems.</li>
+<li>Calculators, vending machines, cash registers and similar equipment.</li>
+<li>Household appliances, toys and game machines.</li>
+</ul>
+<p>More advanced microprocessors are used in personal computers, printers, mobile phones, televisions and many other products.</p>
+
+<h3>6. Conclusion</h3>
 <p>Based on the above observations, write your conclusion.</p>
 
 </div>
