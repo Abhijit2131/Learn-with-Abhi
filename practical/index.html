@@ -274,6 +274,48 @@ background:#F1F5F9;
 color:#64748B;
 }
 
+.gate-block{
+display:grid;
+grid-template-columns:220px 1fr;
+gap:20px;
+align-items:center;
+margin:16px 0 22px;
+padding:16px;
+background:#F8FBFF;
+border:1px solid #DCE5F0;
+border-radius:12px;
+}
+
+.gate-svg-wrap{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:6px;
+}
+
+.gate-svg-wrap svg{
+max-width:200px;
+height:auto;
+}
+
+.gate-svg-wrap span{
+font-size:12px;
+color:#64748B;
+text-align:center;
+}
+
+.gate-block table.info-table{
+margin:0;
+}
+
+@media(max-width:700px){
+
+.gate-block{
+grid-template-columns:1fr;
+}
+
+}
+
 footer{
 background:#0B4AA2;
 color:white;
@@ -336,6 +378,7 @@ top:0;
 <a href="#exp8">Exp. 8</a>
 <a href="#exp9">Exp. 9</a>
 <a href="#exp10">Exp. 10</a>
+<a href="#exp11">Exp. 11</a>
 
 <hr style="margin:14px 0;">
 
@@ -391,7 +434,7 @@ Department of First Year Engineering
 <tr><td>8</td><td><a href="#exp8">Experiment 8 — Construct Bridge Full Wave Rectifier and Measure Input/Output Waveforms Using DSO</a></td><td>2</td><td><span class="status-badge open">Available</span></td></tr>
 <tr><td>9</td><td><a href="#exp9">Experiment 9 — Measure Amplitude, Frequency, Time Period &amp; Vpp of LC Filter Circuit</a></td><td>2</td><td><span class="status-badge open">Available</span></td></tr>
 <tr><td>10</td><td><a href="#exp10">Experiment 10 — Measure Amplitude, Frequency, Time Period &amp; Vpp of CLC Filter Circuit</a></td><td>2</td><td><span class="status-badge open">Available</span></td></tr>
-<tr><td>11</td><td>Verify Logic Gates and Interpret Truth Tables (OR, NOT, AND, NAND, NOR, EX-OR &amp; EX-NOR)</td><td>2</td><td><span class="status-badge closed">Not Added</span></td></tr>
+<tr><td>11</td><td><a href="#exp11">Experiment 11 — Verify Logic Gates and Interpret Truth Tables (AND, NOT, NAND, NOR, EX-OR &amp; EX-NOR)</a></td><td>2</td><td><span class="status-badge open">Available</span></td></tr>
 <tr><td>12</td><td>Study the 8085 Microprocessor: Block Diagram, Pin Diagram &amp; Applications</td><td>2</td><td><span class="status-badge closed">Not Added</span></td></tr>
 <tr><td>13</td><td>Write an ALP to Add, Subtract &amp; Multiply Two 8-bit Numbers</td><td>2</td><td><span class="status-badge closed">Not Added</span></td></tr>
 <tr><td>14</td><td>Find 1's &amp; 2's Complement of an 8-bit Number</td><td>2</td><td><span class="status-badge closed">Not Added</span></td></tr>
@@ -426,6 +469,7 @@ Department of First Year Engineering
 <button type="button" class="exp-tab-btn" data-exp="8" onclick="location.hash='exp8'">Experiment 8</button>
 <button type="button" class="exp-tab-btn" data-exp="9" onclick="location.hash='exp9'">Experiment 9</button>
 <button type="button" class="exp-tab-btn" data-exp="10" onclick="location.hash='exp10'">Experiment 10</button>
+<button type="button" class="exp-tab-btn" data-exp="11" onclick="location.hash='exp11'">Experiment 11</button>
 </div>
 
 <!-- ============ EXPERIMENT 1 PANEL ============ -->
@@ -1542,6 +1586,269 @@ Department of First Year Engineering
 <p>Note: for the filtered output, V<sub>pp</sub> is the peak-to-peak ripple voltage (maximum value minus minimum value) read with the DSO set to DC coupling, and V<sub>m</sub> is the maximum value of the output waveform.</p>
 
 <h3>10. Conclusion</h3>
+<p>Based on the above observations, write your conclusion.</p>
+
+</div>
+
+<div class="exp-tab-panel" id="exp11">
+
+<h2>Experiment No. 11 — Verification and Interpretation of Truth Table for AND, NOT, NAND, NOR, XOR &amp; XNOR Gates</h2>
+
+<h3>1. Aim</h3>
+<p>To verify and interpret the truth tables of the AND, NOT, NAND, NOR, XOR and XNOR logic gates using the Virtual Labs Truth Table Simulator 2.</p>
+
+<h3>2. Practical Significance</h3>
+<p>Every digital system, from a simple door alarm to a microcontroller, is built from logic gates. Before designing or troubleshooting any digital circuit, an engineer must know exactly how each gate responds to every combination of inputs. A truth table is the standard tool for recording and checking this behaviour. In this experiment students predict the output of each gate for every input combination, check the prediction against the simulator and learn to read a truth table as a statement of the gate's logic. The same habit is used in testing logic ICs, debugging digital circuits and designing combinational logic.</p>
+
+<h3>3. Objectives</h3>
+<ul>
+<li>Identify the logic symbol of the AND, NOT, NAND, NOR, XOR and XNOR gates.</li>
+<li>Write the Boolean expression of each gate.</li>
+<li>Predict the output of each gate for every combination of its inputs and record it in a truth table.</li>
+<li>Verify the recorded truth table using the Virtual Labs Truth Table Simulator 2.</li>
+<li>Interpret each truth table in words, stating when the output of the gate is HIGH (1) and when it is LOW (0).</li>
+</ul>
+
+<h3>4. Apparatus</h3>
+<p>Computer / laptop with a web browser and internet connection (Virtual Labs Truth Table Simulator 2).</p>
+
+<h3>5. Theory</h3>
+
+<h4>5.1 Logic Gates</h4>
+<p>A logic gate is an electronic circuit with one or more inputs and only one output. Each input and the output can be in one of two states: HIGH (logic 1, e.g. +5 V) or LOW (logic 0, e.g. 0 V). The relation between the inputs and the output follows a fixed logical rule, and this rule gives the gate its name. The behaviour of a gate is described in three ways:</p>
+<ul>
+<li><b>Logic symbol</b> — a standard drawing that identifies the gate.</li>
+<li><b>Boolean expression</b> — an algebraic equation relating the output Y to the inputs A and B.</li>
+<li><b>Truth table</b> — a table listing the output for every possible combination of inputs. A gate with n inputs has 2<sup>n</sup> rows, so a 2-input gate has 4 rows and a 1-input gate has 2 rows.</li>
+</ul>
+
+<h4>5.2 AND Gate</h4>
+<div class="gate-block">
+<div class="gate-svg-wrap">
+<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+<path d="M60,20 H90 A40,40 0 0 1 90,100 H60 Z" fill="#EEF4FF" stroke="#17345E" stroke-width="3"/>
+<line x1="20" y1="35" x2="60" y2="35" stroke="#17345E" stroke-width="3"/>
+<line x1="20" y1="85" x2="60" y2="85" stroke="#17345E" stroke-width="3"/>
+<line x1="130" y1="60" x2="175" y2="60" stroke="#17345E" stroke-width="3"/>
+<text x="8" y="40" font-size="16" font-weight="bold" fill="#17345E">A</text>
+<text x="8" y="90" font-size="16" font-weight="bold" fill="#17345E">B</text>
+<text x="180" y="65" font-size="16" font-weight="bold" fill="#17345E">Y</text>
+</svg>
+<span>Fig. 11.1 – Logic symbol of AND gate</span>
+</div>
+<table class="info-table">
+<tr><th colspan="3">Table 11.1 – Truth Table of AND Gate</th></tr>
+<tr><th>A</th><th>B</th><th>Y = A·B</th></tr>
+<tr><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td></tr>
+</table>
+</div>
+<p>Boolean expression: Y = A · B. The symbol has a flat input side and a rounded output side. A and B are the two inputs and Y is the output. The dot (·) in the Boolean expression denotes the AND operation and may also be written as AB.</p>
+<p>Truth table: the output is 1 only when both A and B are 1. If any one input, or both, is 0, the output is 0. The gate therefore acts as an "all inputs must be high" detector.</p>
+
+<h4>5.3 NOT Gate</h4>
+<div class="gate-block">
+<div class="gate-svg-wrap">
+<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+<path d="M60,20 L60,100 L130,60 Z" fill="#EEF4FF" stroke="#17345E" stroke-width="3"/>
+<circle cx="138" cy="60" r="8" fill="#EEF4FF" stroke="#17345E" stroke-width="3"/>
+<line x1="20" y1="60" x2="60" y2="60" stroke="#17345E" stroke-width="3"/>
+<line x1="146" y1="60" x2="180" y2="60" stroke="#17345E" stroke-width="3"/>
+<text x="8" y="65" font-size="16" font-weight="bold" fill="#17345E">A</text>
+<text x="185" y="65" font-size="16" font-weight="bold" fill="#17345E">Y</text>
+</svg>
+<span>Fig. 11.2 – Logic symbol of NOT gate</span>
+</div>
+<table class="info-table">
+<tr><th colspan="2">Table 11.2 – Truth Table of NOT Gate</th></tr>
+<tr><th>A</th><th>Y = A&prime;</th></tr>
+<tr><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>0</td></tr>
+</table>
+</div>
+<p>Boolean expression: Y = A&prime; (read "NOT A"; also written as A with a bar over it). The symbol is a triangle with a small circle (bubble) at its output. The triangle represents the gate and the bubble represents inversion. The NOT gate has only one input, A, and one output, Y. It is also called an inverter.</p>
+<p>Truth table: the output is always the opposite of the input. When A = 0, Y = 1 and when A = 1, Y = 0. Since there is one input, the table has only two rows.</p>
+
+<h4>5.4 NAND Gate</h4>
+<div class="gate-block">
+<div class="gate-svg-wrap">
+<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+<path d="M60,20 H90 A40,40 0 0 1 90,100 H60 Z" fill="#EEF4FF" stroke="#17345E" stroke-width="3"/>
+<circle cx="138" cy="60" r="8" fill="#EEF4FF" stroke="#17345E" stroke-width="3"/>
+<line x1="20" y1="35" x2="60" y2="35" stroke="#17345E" stroke-width="3"/>
+<line x1="20" y1="85" x2="60" y2="85" stroke="#17345E" stroke-width="3"/>
+<line x1="146" y1="60" x2="180" y2="60" stroke="#17345E" stroke-width="3"/>
+<text x="8" y="40" font-size="16" font-weight="bold" fill="#17345E">A</text>
+<text x="8" y="90" font-size="16" font-weight="bold" fill="#17345E">B</text>
+<text x="185" y="65" font-size="16" font-weight="bold" fill="#17345E">Y</text>
+</svg>
+<span>Fig. 11.3 – Logic symbol of NAND gate</span>
+</div>
+<table class="info-table">
+<tr><th colspan="3">Table 11.3 – Truth Table of NAND Gate</th></tr>
+<tr><th>A</th><th>B</th><th>Y = (A·B)&prime;</th></tr>
+<tr><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td></tr>
+</table>
+</div>
+<p>Boolean expression: Y = (A · B)&prime;. NAND means NOT-AND. Its symbol is the AND symbol with a small circle on the output, and the circle represents inversion. The NAND gate is equal to an AND gate followed by a NOT gate.</p>
+<p>Truth table: the output is the inverse of the AND output, so each output of Table 11.1 appears complemented. The output is 0 only when both inputs are 1, and it is 1 if any input is 0.</p>
+
+<h4>5.5 NOR Gate</h4>
+<div class="gate-block">
+<div class="gate-svg-wrap">
+<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+<path d="M60,20 Q95,20 110,60 Q95,100 60,100 Q78,60 60,20 Z" fill="#EEF4FF" stroke="#17345E" stroke-width="3"/>
+<circle cx="118" cy="60" r="8" fill="#EEF4FF" stroke="#17345E" stroke-width="3"/>
+<line x1="20" y1="35" x2="64" y2="35" stroke="#17345E" stroke-width="3"/>
+<line x1="20" y1="85" x2="64" y2="85" stroke="#17345E" stroke-width="3"/>
+<line x1="126" y1="60" x2="175" y2="60" stroke="#17345E" stroke-width="3"/>
+<text x="8" y="40" font-size="16" font-weight="bold" fill="#17345E">A</text>
+<text x="8" y="90" font-size="16" font-weight="bold" fill="#17345E">B</text>
+<text x="180" y="65" font-size="16" font-weight="bold" fill="#17345E">Y</text>
+</svg>
+<span>Fig. 11.4 – Logic symbol of NOR gate</span>
+</div>
+<table class="info-table">
+<tr><th colspan="3">Table 11.4 – Truth Table of NOR Gate</th></tr>
+<tr><th>A</th><th>B</th><th>Y = (A+B)&prime;</th></tr>
+<tr><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td></tr>
+</table>
+</div>
+<p>Boolean expression: Y = (A + B)&prime;. NOR means NOT-OR. Its symbol is the OR symbol (curved input side, pointed output side) with a small circle on the output, and the circle represents inversion. The NOR gate is equal to an OR gate followed by a NOT gate. The plus sign (+) denotes the OR operation.</p>
+<p>Truth table: the output is 1 only when both inputs are 0. If any one input, or both, is 1, the output is 0.</p>
+
+<h4>5.6 XOR (Exclusive-OR) Gate</h4>
+<div class="gate-block">
+<div class="gate-svg-wrap">
+<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+<path d="M66,20 Q101,20 116,60 Q101,100 66,100 Q84,60 66,20 Z" fill="#EEF4FF" stroke="#17345E" stroke-width="3"/>
+<path d="M58,20 Q76,60 58,100" fill="none" stroke="#17345E" stroke-width="3"/>
+<line x1="20" y1="35" x2="60" y2="35" stroke="#17345E" stroke-width="3"/>
+<line x1="20" y1="85" x2="60" y2="85" stroke="#17345E" stroke-width="3"/>
+<line x1="116" y1="60" x2="175" y2="60" stroke="#17345E" stroke-width="3"/>
+<text x="8" y="40" font-size="16" font-weight="bold" fill="#17345E">A</text>
+<text x="8" y="90" font-size="16" font-weight="bold" fill="#17345E">B</text>
+<text x="180" y="65" font-size="16" font-weight="bold" fill="#17345E">Y</text>
+</svg>
+<span>Fig. 11.5 – Logic symbol of XOR gate</span>
+</div>
+<table class="info-table">
+<tr><th colspan="3">Table 11.5 – Truth Table of XOR Gate</th></tr>
+<tr><th>A</th><th>B</th><th>Y = A&oplus;B</th></tr>
+<tr><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td></tr>
+</table>
+</div>
+<p>Boolean expression: Y = A &oplus; B. The symbol of the XOR gate is the OR symbol with an additional curved line at the input side. The encircled plus sign (&oplus;) in the Boolean expression denotes the exclusive-OR operation.</p>
+<p>Truth table: the output is 1 if either input is 1, but not both. In other words, the output is 1 only when the two inputs are different, and it is 0 when the inputs are the same.</p>
+
+<h4>5.7 XNOR (Exclusive-NOR) Gate</h4>
+<div class="gate-block">
+<div class="gate-svg-wrap">
+<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+<path d="M66,20 Q101,20 116,60 Q101,100 66,100 Q84,60 66,20 Z" fill="#EEF4FF" stroke="#17345E" stroke-width="3"/>
+<path d="M58,20 Q76,60 58,100" fill="none" stroke="#17345E" stroke-width="3"/>
+<circle cx="124" cy="60" r="8" fill="#EEF4FF" stroke="#17345E" stroke-width="3"/>
+<line x1="20" y1="35" x2="60" y2="35" stroke="#17345E" stroke-width="3"/>
+<line x1="20" y1="85" x2="60" y2="85" stroke="#17345E" stroke-width="3"/>
+<line x1="132" y1="60" x2="178" y2="60" stroke="#17345E" stroke-width="3"/>
+<text x="8" y="40" font-size="16" font-weight="bold" fill="#17345E">A</text>
+<text x="8" y="90" font-size="16" font-weight="bold" fill="#17345E">B</text>
+<text x="183" y="65" font-size="16" font-weight="bold" fill="#17345E">Y</text>
+</svg>
+<span>Fig. 11.6 – Logic symbol of XNOR gate</span>
+</div>
+<table class="info-table">
+<tr><th colspan="3">Table 11.6 – Truth Table of XNOR Gate</th></tr>
+<tr><th>A</th><th>B</th><th>Y = (A&oplus;B)&prime;</th></tr>
+<tr><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td></tr>
+</table>
+</div>
+<p>Boolean expression: Y = (A &oplus; B)&prime;. The symbol of the XNOR gate is the XOR symbol with a small circle on the output, and the circle represents inversion. The XNOR gate does the opposite of the XOR gate.</p>
+<p>Truth table: the output is 1 only when both inputs are the same (both 0 or both 1). It is 0 when the inputs are different.</p>
+
+<h3>6. Procedure (Using Simulator 2)</h3>
+<p>Open the Virtual Labs experiment "Verification and interpretation of truth table for AND, OR, NOT, NAND, NOR, Ex-OR, Ex-NOR gates", go to the Simulation page and select Simulator 2. Perform the following steps for each gate in turn: AND, NOT, NAND, NOR, Ex-OR (XOR) and Ex-NOR (XNOR).</p>
+<ul>
+<li>Select the gate to be verified from the simulation page (AND Gate, NOT Gate, NAND Gate, NOR Gate, Ex-OR Gate or Ex-NOR Gate).</li>
+<li>Enter the Boolean input "A" and "B" in the truth table of the simulator. For the NOT gate, enter only the input "A".</li>
+<li>Enter the Boolean output for your corresponding inputs. Predict the output using the theory in Section 5.</li>
+<li>Click on the "Check" button to verify your output. Note the result shown in the Remarks column.</li>
+<li>Repeat Steps 2 to 4 for every input combination (4 combinations for a 2-input gate and 2 combinations for the NOT gate).</li>
+<li>Record the inputs, outputs and remarks displayed by the simulator in the observation table of the corresponding gate in Section 7.</li>
+<li>Click on "Print" if a printout of the truth table is required.</li>
+<li>Repeat the procedure for the remaining gates.</li>
+</ul>
+
+<h3>7. Observation Tables</h3>
+<p>Record the inputs entered, the output entered and the remark given by Simulator 2 for each gate (e.g. Correct / Incorrect).</p>
+
+<h4>7.1 AND Gate</h4>
+<table class="info-table">
+<tr><th>Sr. No.</th><th>A</th><th>B</th><th>Output Entered</th><th>Remark</th></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>2</td><td>0</td><td>1</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>3</td><td>1</td><td>0</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>4</td><td>1</td><td>1</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+
+<h4>7.2 NOT Gate</h4>
+<table class="info-table">
+<tr><th>Sr. No.</th><th>A</th><th>Output Entered</th><th>Remark</th></tr>
+<tr><td>1</td><td>0</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>2</td><td>1</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+
+<h4>7.3 NAND Gate</h4>
+<table class="info-table">
+<tr><th>Sr. No.</th><th>A</th><th>B</th><th>Output Entered</th><th>Remark</th></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>2</td><td>0</td><td>1</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>3</td><td>1</td><td>0</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>4</td><td>1</td><td>1</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+
+<h4>7.4 NOR Gate</h4>
+<table class="info-table">
+<tr><th>Sr. No.</th><th>A</th><th>B</th><th>Output Entered</th><th>Remark</th></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>2</td><td>0</td><td>1</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>3</td><td>1</td><td>0</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>4</td><td>1</td><td>1</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+
+<h4>7.5 Ex-OR (XOR) Gate</h4>
+<table class="info-table">
+<tr><th>Sr. No.</th><th>A</th><th>B</th><th>Output Entered</th><th>Remark</th></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>2</td><td>0</td><td>1</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>3</td><td>1</td><td>0</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>4</td><td>1</td><td>1</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+
+<h4>7.6 Ex-NOR (XNOR) Gate</h4>
+<table class="info-table">
+<tr><th>Sr. No.</th><th>A</th><th>B</th><th>Output Entered</th><th>Remark</th></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>2</td><td>0</td><td>1</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>3</td><td>1</td><td>0</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>4</td><td>1</td><td>1</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+
+<h3>8. Result / Conclusion</h3>
 <p>Based on the above observations, write your conclusion.</p>
 
 </div>
