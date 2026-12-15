@@ -85,6 +85,41 @@ padding-left:18px;
 font-weight:bold;
 }
 
+.toc-group-btn{
+display:block;
+width:100%;
+text-align:left;
+background:none;
+border:none;
+font-family:inherit;
+font-size:14px;
+font-weight:bold;
+color:#0B4AA2;
+padding:9px 12px;
+margin-bottom:6px;
+border-radius:8px;
+cursor:pointer;
+transition:.3s;
+}
+
+.toc-group-btn:hover{
+background:#EAF4FF;
+}
+
+.toc-group-btn.active{
+background:#0B4AA2;
+color:#fff;
+}
+
+.toc-group-btn.locked{
+color:#94A3B8;
+}
+
+.toc-group-btn.locked.active{
+background:#94A3B8;
+color:#fff;
+}
+
 /* Content */
 
 .content{
@@ -98,6 +133,34 @@ background:white;
 padding:30px;
 border-radius:15px;
 box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.section.locked-section{
+display:none;
+}
+
+.section.toc-hidden{
+display:none;
+}
+
+.locked-message{
+background:#F8FAFC;
+border:2px dashed #CBD5E1;
+text-align:center;
+padding:50px 25px;
+}
+
+.locked-message h2{
+border:none;
+padding:0;
+margin-bottom:12px;
+color:#64748B;
+}
+
+.locked-message p{
+color:#64748B;
+font-size:15px;
+line-height:1.6;
 }
 
 .section h2{
@@ -231,6 +294,22 @@ top:0;
 
 <body>
 
+<script>
+
+// ===============================
+// TEACHER / STUDENT MODE
+// ===============================
+
+// true  = Teacher (all sections visible)
+// false = Student (GitHub Live)
+const teacherMode = false;
+
+// Unlock complete sections
+// 1 = 8085 Microprocessor
+const unlockedSection = 0;
+
+</script>
+
 <header>
 <h1>UNIT 6 : 8085 Microprocessor</h1>
 <p>Fundamentals of Electrical &amp; Electronics Engineering</p>
@@ -243,6 +322,8 @@ top:0;
 <aside class="toc">
 
 <h3>📘 Unit 6 Contents</h3>
+
+<button type="button" class="toc-group-btn" data-section-jump="1">Section 1</button>
 
 <a href="#mp-intro">6.1 Introduction &amp; Salient Features</a>
 <a href="#mp-block-diagram">6.2 Functional Block Diagram</a>
@@ -266,7 +347,7 @@ top:0;
 <div class="content">
 
 <!-- Introduction -->
-<section class="section" id="mp-intro">
+<section class="section" id="mp-intro" data-section="1" data-toc-section="1">
 
 <h2>6.1 Introduction &amp; Salient Features</h2>
 
@@ -297,7 +378,7 @@ The word <b>microprocessor</b> comes from the combination of "micro" and "proces
 </section>
 
 <!-- Block Diagram -->
-<section class="section" id="mp-block-diagram">
+<section class="section" id="mp-block-diagram" data-section="1" data-toc-section="1">
 
 <h2>6.2 Functional / Architectural Block Diagram</h2>
 
@@ -315,7 +396,7 @@ This block diagram is the same one used in <b>Experiment 12</b> of the Practical
 </section>
 
 <!-- ALU, Accumulator & Flags -->
-<section class="section" id="mp-alu-flags">
+<section class="section" id="mp-alu-flags" data-section="1" data-toc-section="1">
 
 <h2>6.3 ALU, Accumulator &amp; Flag Register</h2>
 
@@ -367,7 +448,7 @@ The 8085 has an 8-bit flag register, but only <b>5 of its bits are active flags<
 </section>
 
 <!-- Register Organization -->
-<section class="section" id="mp-registers">
+<section class="section" id="mp-registers" data-section="1" data-toc-section="1">
 
 <h2>6.4 Register Organization</h2>
 
@@ -392,7 +473,7 @@ PC is a 16-bit register used to point to the address of the <b>next instruction<
 </section>
 
 <!-- System Bus -->
-<section class="section" id="mp-buses">
+<section class="section" id="mp-buses" data-section="1" data-toc-section="1">
 
 <h2>6.5 System Bus — Data, Address &amp; Control</h2>
 
@@ -418,7 +499,7 @@ Because A0–A7 is multiplexed with the data bus, the <b>ALE (Address Latch Enab
 </section>
 
 <!-- Interrupts & Serial I/O -->
-<section class="section" id="mp-interrupts">
+<section class="section" id="mp-interrupts" data-section="1" data-toc-section="1">
 
 <h2>6.6 Interrupt Control &amp; Serial I/O Control</h2>
 
@@ -448,7 +529,7 @@ The 8085 can perform serial data input or output, one bit at a time, using two d
 </section>
 
 <!-- Pin Diagram -->
-<section class="section" id="mp-pin-diagram">
+<section class="section" id="mp-pin-diagram" data-section="1" data-toc-section="1">
 
 <h2>6.7 Pin Diagram &amp; Pin Description</h2>
 
@@ -472,7 +553,7 @@ The 8085 can perform serial data input or output, one bit at a time, using two d
 </section>
 
 <!-- Applications -->
-<section class="section" id="mp-applications">
+<section class="section" id="mp-applications" data-section="1" data-toc-section="1">
 
 <h2>6.8 Applications of Microprocessor</h2>
 
@@ -503,6 +584,77 @@ These topics — the block diagram, pin diagram, features/characteristics and ap
 Prepared &amp; Developed by <b>Mr. Abhijit S. Shinde</b><br>
 Learn with Abhi © 2026
 </footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  if (teacherMode) return;
+
+  const lockedGroups = new Set();
+
+  document.querySelectorAll(".section[data-section]").forEach((section) => {
+    if (Number(section.dataset.section) > unlockedSection) {
+      section.classList.add("locked-section");
+      section.setAttribute("aria-hidden", "true");
+
+      const groupNum = section.dataset.tocSection;
+      if (groupNum && !lockedGroups.has(groupNum)) {
+        lockedGroups.add(groupNum);
+
+        const message = document.createElement("div");
+        message.className = "section locked-message";
+        message.dataset.tocSection = groupNum;
+        message.innerHTML =
+          "<h2>🔒 Section " + groupNum + " is Locked</h2>" +
+          "<p>This section will be unlocked here once it has been delivered in class.</p>";
+        section.after(message);
+
+        const groupBtn = document.querySelector('.toc-group-btn[data-section-jump="' + groupNum + '"]');
+        if (groupBtn) {
+          groupBtn.classList.add("locked");
+          groupBtn.textContent += " 🔒";
+        }
+      }
+    }
+  });
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const groups = document.querySelectorAll(".section[data-toc-section]");
+  const groupButtons = document.querySelectorAll(".toc-group-btn");
+
+  function showTocSection(num) {
+    groups.forEach((section) => {
+      section.classList.toggle("toc-hidden", section.dataset.tocSection !== String(num));
+    });
+    groupButtons.forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.sectionJump === String(num));
+    });
+  }
+
+  groupButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const num = btn.dataset.sectionJump;
+      showTocSection(num);
+      const target =
+        document.querySelector('.locked-message[data-toc-section="' + num + '"]') ||
+        document.querySelector('.section[data-toc-section="' + num + '"]:not(.locked-section)');
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  document.querySelectorAll(".toc a[href^='#']").forEach((link) => {
+    link.addEventListener("click", () => {
+      const target = document.getElementById(link.getAttribute("href").slice(1));
+      const group = target ? target.closest("[data-toc-section]") : null;
+      if (group) showTocSection(group.dataset.tocSection);
+    });
+  });
+
+  showTocSection("1");
+});
+</script>
 
 </body>
 </html>
