@@ -265,6 +265,16 @@ display:inline-block;
 margin:10px 10px 0 0;
 }
 
+code{
+font-family:'Courier New',monospace;
+background:#EAF4FF;
+color:#0B4AA2;
+padding:1px 6px;
+border-radius:5px;
+font-weight:bold;
+font-size:.95em;
+}
+
 /* Footer */
 
 footer{
@@ -332,7 +342,9 @@ const unlockedSection = 0;
 <a href="#mp-buses">6.5 System Bus — Data, Address &amp; Control</a>
 <a href="#mp-interrupts">6.6 Interrupt Control &amp; Serial I/O</a>
 <a href="#mp-pin-diagram">6.7 Pin Diagram &amp; Pin Description</a>
-<a href="#mp-applications">6.8 Applications of Microprocessor</a>
+<a href="#mp-addressing-modes">6.8 8085 Addressing Modes</a>
+<a href="#mp-instruction-set">6.9 8085 Instruction Set</a>
+<a href="#mp-applications">6.10 Applications of Microprocessor</a>
 
 <hr style="margin:14px 0;">
 
@@ -552,10 +564,160 @@ The 8085 can perform serial data input or output, one bit at a time, using two d
 
 </section>
 
+<!-- Addressing Modes -->
+<section class="section" id="mp-addressing-modes" data-section="1" data-toc-section="1">
+
+<h2>6.8 8085 Addressing Modes</h2>
+
+<div class="definition">
+<b>Addressing mode:</b> the way in which the operand (data) of an instruction is specified. The 8085 supports <b>five</b> addressing modes.
+</div>
+
+<table class="comparison">
+<tr><th>Addressing Mode</th><th>How the operand is specified</th><th>Examples</th></tr>
+<tr><td><b>1. Immediate</b></td><td>The data is part of the instruction itself.</td><td><code>MVI B, 32H</code><br><code>LXI H, 2050H</code></td></tr>
+<tr><td><b>2. Register</b></td><td>The data is in a register; the instruction names the register.</td><td><code>MOV A, B</code><br><code>ADD C</code></td></tr>
+<tr><td><b>3. Direct</b></td><td>The 16-bit memory address of the data is given in the instruction.</td><td><code>LDA 2050H</code><br><code>STA 2051H</code></td></tr>
+<tr><td><b>4. Register Indirect</b></td><td>A register pair (HL, BC or DE) holds the memory address of the data.</td><td><code>MOV A, M</code><br><code>LDAX B</code></td></tr>
+<tr><td><b>5. Implied</b></td><td>The operand is implicit in the opcode; no operand is written.</td><td><code>CMA</code><br><code>RAL</code></td></tr>
+</table>
+
+<h3>Direct and Register Indirect Addressing</h3>
+<p>
+In <b>direct addressing</b>, <code>LDA 2050H</code> is a 3-byte instruction that contains the 16-bit address; the accumulator is loaded with the contents of memory location 2050H. In <b>register indirect addressing</b>, <code>MOV A, M</code> uses the address already held in the HL pair — here, M means the memory location addressed by HL.
+</p>
+
+<div class="bit-example">LDA 2050H     (Direct)
+A  ←  [2050H]
+
+e.g. if [2050H] = 3AH, then A = 3AH</div>
+<div class="bit-example">MOV A, M      (Register Indirect)
+HL = 2050H  →  A  ←  [HL]
+
+e.g. if [2050H] = 3AH, then A = 3AH</div>
+
+<div class="note">
+The memory value 3AH is used only to illustrate the data movement. Here H = high-order byte and L = low-order byte of the HL pair.
+</div>
+
+</section>
+
+<!-- Instruction Set -->
+<section class="section" id="mp-instruction-set" data-section="1" data-toc-section="1">
+
+<h2>6.9 8085 Instruction Set</h2>
+
+<div class="definition">
+<b>Instruction:</b> a binary command given to the microprocessor to perform a specific operation. It consists of an <b>opcode</b> (the operation) and an <b>operand</b> (the data or address).
+</div>
+
+<h3>Instruction Size (Word Length)</h3>
+<table class="comparison">
+<tr><th>Size</th><th>Format</th><th>Example</th></tr>
+<tr><td>1 byte</td><td>Opcode only</td><td><code>MOV A, B</code></td></tr>
+<tr><td>2 byte</td><td>Opcode + 8-bit data / port</td><td><code>MVI B, 32H</code></td></tr>
+<tr><td>3 byte</td><td>Opcode + 16-bit address / data</td><td><code>LDA 2050H</code></td></tr>
+</table>
+
+<div class="note">
+<b>Notation used:</b> R = 8-bit register (A, B, C, D, E, H, L) &nbsp;|&nbsp; M = memory location addressed by HL &nbsp;|&nbsp; Rp = register pair (BC, DE, HL, SP) &nbsp;|&nbsp; data = 8-bit / 16-bit value &nbsp;|&nbsp; addr = 16-bit address.
+</div>
+
+<p style="margin-top:15px;">The instructions of the 8085 are classified into five groups: <b>(1) Data Transfer, (2) Arithmetic, (3) Logical, (4) Branching</b> and <b>(5) Stack, I/O and Machine Control</b>.</p>
+
+<h3>1. Data Transfer Instructions</h3>
+<p>Copy data between registers, memory and I/O ports. The source contents are not changed and no flags are affected.</p>
+<table class="comparison">
+<tr><th>Instruction</th><th>Operation / Description</th><th>Example</th></tr>
+<tr><td><code>MOV Rd, Rs</code></td><td>Copy data from source register to destination register</td><td><code>MOV A, B</code></td></tr>
+<tr><td><code>MOV Rd, M</code> / <code>MOV M, Rs</code></td><td>Copy between a register and the memory location addressed by HL</td><td><code>MOV A, M</code></td></tr>
+<tr><td><code>MVI R/M, data</code></td><td>Load 8-bit data into a register or memory</td><td><code>MVI B, 32H</code></td></tr>
+<tr><td><code>LXI Rp, 16-bit data</code></td><td>Load a 16-bit value into a register pair (or SP)</td><td><code>LXI H, 2050H</code></td></tr>
+<tr><td><code>LDA addr</code></td><td>Load accumulator from the given memory address</td><td><code>LDA 2050H</code></td></tr>
+<tr><td><code>STA addr</code></td><td>Store accumulator contents at the given memory address</td><td><code>STA 2051H</code></td></tr>
+<tr><td><code>LDAX B/D</code> ; <code>STAX B/D</code></td><td>Load / store accumulator using the address in BC or DE</td><td><code>LDAX B</code></td></tr>
+<tr><td><code>LHLD addr</code> ; <code>SHLD addr</code></td><td>Load / store HL pair directly (L ↔ addr, H ↔ addr+1)</td><td><code>LHLD 2050H</code></td></tr>
+<tr><td><code>XCHG</code></td><td>Exchange the contents of HL and DE pairs</td><td><code>XCHG</code></td></tr>
+<tr><td><code>IN port</code> ; <code>OUT port</code></td><td>Read data from an input port / send data to an output port</td><td><code>OUT 01H</code></td></tr>
+</table>
+
+<h3>2. Arithmetic Instructions</h3>
+<p>Addition, subtraction, increment and decrement; most of these instructions affect the flags.</p>
+<table class="comparison">
+<tr><th>Instruction</th><th>Operation / Description</th><th>Example</th></tr>
+<tr><td><code>ADD R/M</code> ; <code>ADI data</code></td><td>Add register / memory / immediate data to the accumulator</td><td><code>ADD B</code></td></tr>
+<tr><td><code>ADC R/M</code> ; <code>ACI data</code></td><td>Add to accumulator along with the carry flag</td><td><code>ADC C</code></td></tr>
+<tr><td><code>SUB R/M</code> ; <code>SUI data</code></td><td>Subtract register / memory / immediate data from the accumulator</td><td><code>SUB B</code></td></tr>
+<tr><td><code>SBB R/M</code> ; <code>SBI data</code></td><td>Subtract from accumulator along with the borrow (carry) flag</td><td><code>SBB B</code></td></tr>
+<tr><td><code>INR R/M</code> ; <code>DCR R/M</code></td><td>Increment / decrement register or memory by 1 (CY not affected)</td><td><code>INR B</code></td></tr>
+<tr><td><code>INX Rp</code> ; <code>DCX Rp</code></td><td>Increment / decrement a 16-bit register pair by 1 (no flags)</td><td><code>INX H</code></td></tr>
+<tr><td><code>DAD Rp</code></td><td>Add register pair to HL; result in HL; only CY is affected</td><td><code>DAD B</code></td></tr>
+<tr><td><code>DAA</code></td><td>Decimal adjust accumulator (for BCD addition)</td><td><code>DAA</code></td></tr>
+</table>
+
+<h3>3. Logical Instructions</h3>
+<p>Perform AND, OR, XOR, compare, complement and rotate operations on the accumulator.</p>
+<table class="comparison">
+<tr><th>Instruction</th><th>Operation / Description</th><th>Example</th></tr>
+<tr><td><code>ANA R/M</code> ; <code>ANI data</code></td><td>Logical AND with accumulator (CY = 0, AC = 1)</td><td><code>ANA B</code></td></tr>
+<tr><td><code>ORA R/M</code> ; <code>ORI data</code></td><td>Logical OR with accumulator (CY = 0, AC = 0)</td><td><code>ORA C</code></td></tr>
+<tr><td><code>XRA R/M</code> ; <code>XRI data</code></td><td>Logical XOR with accumulator (XRA A clears A)</td><td><code>XRA A</code></td></tr>
+<tr><td><code>CMP R/M</code> ; <code>CPI data</code></td><td>Compare with A: Z = 1 if equal, CY = 1 if A &lt; operand</td><td><code>CPI 0AH</code></td></tr>
+<tr><td><code>CMA</code></td><td>Complement (1's complement) the accumulator</td><td><code>CMA</code></td></tr>
+<tr><td><code>CMC</code> ; <code>STC</code></td><td>Complement carry flag / set carry flag</td><td><code>STC</code></td></tr>
+<tr><td><code>RLC</code> ; <code>RRC</code></td><td>Rotate A left / right; D7 (D0) goes to D0 (D7) and CY</td><td><code>RLC</code></td></tr>
+<tr><td><code>RAL</code> ; <code>RAR</code></td><td>Rotate A left / right through the carry flag</td><td><code>RAL</code></td></tr>
+</table>
+
+<h3>4. Branching Instructions</h3>
+<p>Change the normal sequential flow by loading a new address into the Program Counter (PC).</p>
+<table class="comparison">
+<tr><th>Instruction</th><th>Operation / Description</th><th>Example</th></tr>
+<tr><td><code>JMP addr</code></td><td>Unconditional jump to the given address</td><td><code>JMP 2060H</code></td></tr>
+<tr><td><code>JC addr</code> ; <code>JNC addr</code></td><td>Jump if carry flag is set (CY = 1) / reset (CY = 0)</td><td><code>JC 2060H</code></td></tr>
+<tr><td><code>JZ addr</code> ; <code>JNZ addr</code></td><td>Jump if zero flag is set (Z = 1) / reset (Z = 0)</td><td><code>JNZ 2060H</code></td></tr>
+<tr><td><code>JP addr</code> ; <code>JM addr</code></td><td>Jump if result is positive (S = 0) / minus (S = 1)</td><td><code>JM 2060H</code></td></tr>
+<tr><td><code>JPE addr</code> ; <code>JPO addr</code></td><td>Jump if parity is even (P = 1) / odd (P = 0)</td><td><code>JPE 2060H</code></td></tr>
+<tr><td><code>CALL addr</code></td><td>Call a subroutine; return address is pushed on the stack</td><td><code>CALL 2070H</code></td></tr>
+<tr><td><code>RET</code></td><td>Return from subroutine; return address popped into PC</td><td><code>RET</code></td></tr>
+<tr><td><code>PCHL</code></td><td>Load PC with the contents of HL (jump to address in HL)</td><td><code>PCHL</code></td></tr>
+<tr><td><code>RST n</code> (n = 0 to 7)</td><td>Restart: call to the fixed address 8 × n</td><td><code>RST 5</code></td></tr>
+</table>
+
+<h3>5. Stack, I/O and Machine Control Instructions</h3>
+<p>Stack operations work with 16-bit register pairs and the Stack Pointer (SP); machine control instructions manage the processor itself.</p>
+<table class="comparison">
+<tr><th>Instruction</th><th>Operation / Description</th><th>Example</th></tr>
+<tr><td><code>PUSH Rp</code></td><td>Push a register pair (BC, DE, HL or PSW) onto the stack</td><td><code>PUSH B</code></td></tr>
+<tr><td><code>POP Rp</code></td><td>Pop two bytes from the stack into a register pair (BC, DE, HL or PSW)</td><td><code>POP H</code></td></tr>
+<tr><td><code>XTHL</code> ; <code>SPHL</code></td><td>Exchange HL with top of stack / copy HL into SP</td><td><code>XTHL</code></td></tr>
+<tr><td><code>EI</code> ; <code>DI</code></td><td>Enable / disable the interrupt system</td><td><code>EI</code></td></tr>
+<tr><td><code>RIM</code> ; <code>SIM</code></td><td>Read / set interrupt masks and serial I/O data (SID, SOD)</td><td><code>SIM</code></td></tr>
+<tr><td><code>NOP</code></td><td>No operation; takes time but performs nothing</td><td><code>NOP</code></td></tr>
+<tr><td><code>HLT</code></td><td>Halt; the processor stops until reset or interrupt</td><td><code>HLT</code></td></tr>
+</table>
+
+<h3>Example: Addition of Two 8-bit Numbers</h3>
+<p>Add the 8-bit numbers stored at memory locations 2050H and 2051H and store the sum at 2052H.</p>
+<table class="comparison">
+<tr><th>Instruction</th><th>Comment</th></tr>
+<tr><td><code>LDA 2050H</code></td><td>Load the first number into A</td></tr>
+<tr><td><code>MOV B, A</code></td><td>Save it in register B</td></tr>
+<tr><td><code>LDA 2051H</code></td><td>Load the second number into A</td></tr>
+<tr><td><code>ADD B</code></td><td>A = A + B</td></tr>
+<tr><td><code>STA 2052H</code></td><td>Store the sum in memory</td></tr>
+<tr><td><code>HLT</code></td><td>Stop</td></tr>
+</table>
+<div class="note">
+<b>Sample data:</b> [2050H] = 25H, [2051H] = 14H &nbsp;→&nbsp; 25H + 14H = 39H, so [2052H] = 39H. The carry flag is set only if the sum exceeds FFH.
+</div>
+
+</section>
+
 <!-- Applications -->
 <section class="section" id="mp-applications" data-section="1" data-toc-section="1">
 
-<h2>6.8 Applications of Microprocessor</h2>
+<h2>6.10 Applications of Microprocessor</h2>
 
 <ul style="margin:10px 0 0 22px;">
 <li>Used in personal computers (PCs).</li>
