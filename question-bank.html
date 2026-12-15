@@ -608,7 +608,7 @@ For numericals, refer to the solved examples in the <a href="downloads/index.htm
 <div class="section-card">
 
 <h2>🎤 Lab Viva-Voce Questions &amp; Answers</h2>
-<p>Practice these questions before your practical exam — they cover Experiments 1 to 5 of the Practical Manual. Tap a question to reveal its answer.</p>
+<p>Practice these questions before your practical exam — they cover Experiments 1 to 12 of the Practical Manual. Tap a question to reveal its answer.</p>
 
 <div class="viva-tabs">
 <button type="button" class="viva-tab-btn" data-viva="1" onclick="location.hash='viva1'">Experiment 1</button>
@@ -616,6 +616,13 @@ For numericals, refer to the solved examples in the <a href="downloads/index.htm
 <button type="button" class="viva-tab-btn" data-viva="3" onclick="location.hash='viva3'">Experiment 3</button>
 <button type="button" class="viva-tab-btn" data-viva="4" onclick="location.hash='viva4'">Experiment 4</button>
 <button type="button" class="viva-tab-btn" data-viva="5" onclick="location.hash='viva5'">Experiment 5</button>
+<button type="button" class="viva-tab-btn" data-viva="6" onclick="location.hash='viva6'">Experiment 6</button>
+<button type="button" class="viva-tab-btn" data-viva="7" onclick="location.hash='viva7'">Experiment 7</button>
+<button type="button" class="viva-tab-btn" data-viva="8" onclick="location.hash='viva8'">Experiment 8</button>
+<button type="button" class="viva-tab-btn" data-viva="9" onclick="location.hash='viva9'">Experiment 9</button>
+<button type="button" class="viva-tab-btn" data-viva="10" onclick="location.hash='viva10'">Experiment 10</button>
+<button type="button" class="viva-tab-btn" data-viva="11" onclick="location.hash='viva11'">Experiment 11</button>
+<button type="button" class="viva-tab-btn" data-viva="12" onclick="location.hash='viva12'">Experiment 12</button>
 </div>
 
 <!-- ============ EXPERIMENT 1 VIVA ============ -->
@@ -912,6 +919,413 @@ For numericals, refer to the solved examples in the <a href="downloads/index.htm
 </details>
 
 </div>
+
+<!-- ============ EXPERIMENT 6 VIVA ============ -->
+
+<div class="viva-tab-panel" id="viva6">
+<h3>Experiment 6 — Half Wave Rectifier</h3>
+
+<details class="qa">
+<summary>Q1. What is rectification? Define a rectifier.</summary>
+<p class="ans"><b>Ans:</b> Rectification is the process of converting an alternating (AC) voltage into a unidirectional (DC) voltage. A rectifier is the electronic circuit, built using one or more diodes, that performs this conversion.</p>
+</details>
+
+<details class="qa">
+<summary>Q2. What is a half wave rectifier? How many diodes does it use?</summary>
+<p class="ans"><b>Ans:</b> A half wave rectifier is the simplest rectifier circuit; it uses a single diode connected in series with the load resistor to conduct during only one half-cycle of the input AC voltage, blocking the other half-cycle.</p>
+</details>
+
+<details class="qa">
+<summary>Q3. Explain the working of a half wave rectifier during the positive and negative half cycles.</summary>
+<p class="ans"><b>Ans:</b> During the positive half cycle, the diode is forward biased and conducts, so current flows through the load and a voltage appears across it. During the negative half cycle, the diode is reverse biased and does not conduct, so no current flows and ideally no voltage appears across the load.</p>
+</details>
+
+<details class="qa">
+<summary>Q4. Why is the output of a rectifier called pulsating DC rather than pure DC?</summary>
+<p class="ans"><b>Ans:</b> The output does not reverse direction, so it is unidirectional like DC, but its magnitude varies from zero to a maximum and back instead of staying constant. This varying unidirectional waveform is called pulsating DC.</p>
+</details>
+
+<details class="qa">
+<summary>Q5. How do the time period and frequency of the half wave rectifier output compare with those of the input?</summary>
+<p class="ans"><b>Ans:</b> They are the same, because the diode conducts exactly once in every input cycle, so the output waveform repeats at the same rate as the input.</p>
+</details>
+
+<details class="qa">
+<summary>Q6. What are the average (DC) and RMS values of the output of an ideal half wave rectifier, in terms of Vm?</summary>
+<p class="ans"><b>Ans:</b> The average (DC) output voltage is V<sub>dc</sub> = V<sub>m</sub> / π ≈ 0.318 V<sub>m</sub>, and the RMS value of the output voltage is V<sub>rms</sub> = V<sub>m</sub> / 2.</p>
+</details>
+
+<details class="qa">
+<summary>Q7. Why is the peak value of the practical output lower than the peak value of the input?</summary>
+<p class="ans"><b>Ans:</b> While conducting, the diode itself drops a small forward voltage (about 0.7 V for a silicon diode), which subtracts from the input peak, so the output peak is lower than the input peak by this amount.</p>
+</details>
+
+<details class="qa">
+<summary>Q8. Why must the DSO ground clip be connected only to the common point of the circuit?</summary>
+<p class="ans"><b>Ans:</b> The DSO's ground clip is internally connected to the mains earth, so connecting it anywhere other than the true common (reference) point of the circuit would short-circuit part of the circuit, for example across the diode, and could damage it.</p>
+</details>
+
+<details class="qa">
+<summary>Q9. What is the peak-to-peak value of the half wave rectifier output, and why?</summary>
+<p class="ans"><b>Ans:</b> Since the output waveform has only positive half-cycles and falls to zero in between, its peak-to-peak value is equal to its peak value, V<sub>pp</sub> = V<sub>m</sub>.</p>
+</details>
+
+<details class="qa">
+<summary>Q10. State one practical application of a half wave rectifier.</summary>
+<p class="ans"><b>Ans:</b> Half wave rectifiers are used in simple, low-current DC power supplies and signal-detector (demodulator) circuits, where high efficiency and low ripple are not critical.</p>
+</details>
+
+</div>
+
+<!-- ============ EXPERIMENT 7 VIVA ============ -->
+
+<div class="viva-tab-panel" id="viva7">
+<h3>Experiment 7 — Centre Tap Full Wave Rectifier</h3>
+
+<details class="qa">
+<summary>Q1. What is a full wave rectifier? Name its two common types.</summary>
+<p class="ans"><b>Ans:</b> A full wave rectifier converts both half cycles of the AC input into pulses of the same polarity across the load, instead of blocking one half cycle as a half wave rectifier does. Its two common types are the centre tap full wave rectifier and the bridge full wave rectifier.</p>
+</details>
+
+<details class="qa">
+<summary>Q2. Why does a centre tap rectifier need only two diodes?</summary>
+<p class="ans"><b>Ans:</b> The centre-tapped secondary provides two equal voltages, 180° out of phase with each other, with the centre tap as the common reference. One diode conducts for each half of the secondary during its own positive half cycle, so only two diodes are needed to make use of both half cycles.</p>
+</details>
+
+<details class="qa">
+<summary>Q3. Explain the working of a centre tap full wave rectifier.</summary>
+<p class="ans"><b>Ans:</b> During the positive half cycle, terminal A is positive with respect to the centre tap, so diode D1 is forward biased and conducts while D2 is reverse biased. During the negative half cycle, terminal B is positive, so D2 conducts while D1 is reverse biased. In both cases the current flows through the load resistor in the same direction, giving a unidirectional (pulsating DC) output.</p>
+</details>
+
+<details class="qa">
+<summary>Q4. Why is the output frequency of a full wave rectifier twice the input frequency?</summary>
+<p class="ans"><b>Ans:</b> One diode conducts during each half cycle of the input, so there are two output pulses for every one input cycle. Hence the output waveform repeats twice as often as the input, i.e. f<sub>out</sub> = 2 f<sub>in</sub>.</p>
+</details>
+
+<details class="qa">
+<summary>Q5. What is the Peak Inverse Voltage (PIV) of each diode in a centre tap rectifier?</summary>
+<p class="ans"><b>Ans:</b> When one diode is conducting, the non-conducting diode experiences the full secondary voltage across its two halves, so its PIV rating must be at least 2 V<sub>m</sub>, where V<sub>m</sub> is the peak voltage across half of the secondary.</p>
+</details>
+
+<details class="qa">
+<summary>Q6. What are the average (DC) and RMS output voltages of an ideal centre tap full wave rectifier?</summary>
+<p class="ans"><b>Ans:</b> The average (DC) output voltage is V<sub>dc</sub> = 2 V<sub>m</sub> / π ≈ 0.636 V<sub>m</sub>, and the RMS value is V<sub>rms</sub> = V<sub>m</sub> / √2 ≈ 0.707 V<sub>m</sub>, where V<sub>m</sub> is the peak voltage across half of the secondary.</p>
+</details>
+
+<details class="qa">
+<summary>Q7. What is a disadvantage of the centre tap full wave rectifier compared with the bridge rectifier?</summary>
+<p class="ans"><b>Ans:</b> It needs a centre-tapped transformer, which is bulkier and costlier than an ordinary transformer, and each diode must withstand a higher PIV (2 V<sub>m</sub>) than in a bridge rectifier.</p>
+</details>
+
+<details class="qa">
+<summary>Q8. Compare the half wave rectifier and the centre tap full wave rectifier.</summary>
+<p class="ans"><b>Ans:</b> The half wave rectifier uses one diode and conducts for only one half cycle, giving a lower DC output (0.318 V<sub>m</sub>) and an output frequency equal to the input frequency. The centre tap full wave rectifier uses two diodes, conducts during both half cycles, gives a higher DC output (0.636 V<sub>m</sub>) with less ripple, and its output frequency is twice the input frequency.</p>
+</details>
+
+<details class="qa">
+<summary>Q9. Why is only one ground connection of the DSO sufficient in this experiment?</summary>
+<p class="ans"><b>Ans:</b> The centre tap of the secondary is the common (reference) point for both the input and the output of this circuit, so the DSO ground clip can be connected there for both channels without short-circuiting anything.</p>
+</details>
+
+<details class="qa">
+<summary>Q10. Why must the two diodes be connected with their cathodes joined together?</summary>
+<p class="ans"><b>Ans:</b> Joining the cathodes makes that point the common positive output terminal, so that whichever diode conducts, current always flows out of the joined cathodes, through the load, and back to the centre tap in the same direction, giving a unidirectional output.</p>
+</details>
+
+</div>
+
+<!-- ============ EXPERIMENT 8 VIVA ============ -->
+
+<div class="viva-tab-panel" id="viva8">
+<h3>Experiment 8 — Bridge Full Wave Rectifier</h3>
+
+<details class="qa">
+<summary>Q1. What is a bridge rectifier? How many diodes does it use?</summary>
+<p class="ans"><b>Ans:</b> A bridge rectifier is a full wave rectifier that uses four diodes connected in the form of a bridge, so that both half cycles of the AC input are converted into unidirectional pulses across the load without needing a centre-tapped transformer.</p>
+</details>
+
+<details class="qa">
+<summary>Q2. Explain the current path during the positive and negative half cycles of a bridge rectifier.</summary>
+<p class="ans"><b>Ans:</b> During the positive half cycle, diodes D1 and D2 are forward biased and conduct, so current flows from A through D1, the load (Q to P) and D2, back to B. During the negative half cycle, D3 and D4 are forward biased and conduct, so current flows from B through D3, the load (Q to P again) and D4, back to A. In both cases, current flows through the load in the same direction.</p>
+</details>
+
+<details class="qa">
+<summary>Q3. Why does a bridge rectifier not need a centre-tapped transformer?</summary>
+<p class="ans"><b>Ans:</b> The bridge arrangement of four diodes itself directs the current through the load in the same direction during both half cycles, using the full secondary voltage, so a simple two-terminal secondary winding is sufficient.</p>
+</details>
+
+<details class="qa">
+<summary>Q4. What is the Peak Inverse Voltage (PIV) of each diode in a bridge rectifier?</summary>
+<p class="ans"><b>Ans:</b> Each non-conducting diode experiences only the full secondary peak voltage V<sub>m</sub>, so the PIV rating of each diode need only be V<sub>m</sub>, which is half of what is needed in a centre tap rectifier.</p>
+</details>
+
+<details class="qa">
+<summary>Q5. Why must the input and output of a bridge rectifier be measured one at a time on the DSO?</summary>
+<p class="ans"><b>Ans:</b> The input terminals (A, B) and the output terminals (Q, P) of a bridge rectifier have no common point, but the DSO has only one ground connection for all its channels. Connecting the ground clip to two different points at the same time would short-circuit part of the bridge, so the input and output must be measured one after the other, moving the probe and ground clip each time.</p>
+</details>
+
+<details class="qa">
+<summary>Q6. What would happen if the DSO ground clips were connected to two different points of a bridge rectifier, say B and P, at the same time?</summary>
+<p class="ans"><b>Ans:</b> The DSO's internal earth connection would directly connect those two points, short-circuiting part of the bridge circuit. This can force excessive current through one or more diodes and the transformer winding, damaging them.</p>
+</details>
+
+<details class="qa">
+<summary>Q7. Why is the output peak voltage of a bridge rectifier lower than that of a centre tap rectifier for the same transformer?</summary>
+<p class="ans"><b>Ans:</b> In a bridge rectifier, two diodes conduct in series during each half cycle, so the output peak voltage is reduced by two diode forward drops (about 1.4 V for silicon diodes), whereas in a centre tap rectifier only one diode conducts at a time, so only one diode drop is lost.</p>
+</details>
+
+<details class="qa">
+<summary>Q8. Compare the bridge rectifier and the centre tap rectifier.</summary>
+<p class="ans"><b>Ans:</b> The bridge rectifier uses four diodes and an ordinary (non-centre-tapped) transformer, and each diode needs a lower PIV rating (V<sub>m</sub>), but two diodes conduct in series, giving a slightly lower output. The centre tap rectifier uses only two diodes and a centre-tapped transformer, each diode needs a higher PIV rating (2 V<sub>m</sub>), but only one diode drop is lost in the output.</p>
+</details>
+
+<details class="qa">
+<summary>Q9. What are the average (DC) and RMS output voltages of an ideal bridge rectifier?</summary>
+<p class="ans"><b>Ans:</b> The average (DC) output voltage is V<sub>dc</sub> = 2 V<sub>m</sub> / π ≈ 0.636 V<sub>m</sub>, and the RMS value is V<sub>rms</sub> = V<sub>m</sub> / √2 ≈ 0.707 V<sub>m</sub>, where V<sub>m</sub> is the peak value of the secondary voltage.</p>
+</details>
+
+<details class="qa">
+<summary>Q10. Why is the output frequency of a bridge rectifier twice the input frequency?</summary>
+<p class="ans"><b>Ans:</b> One pair of diodes conducts during each half cycle of the input, producing one output pulse per half cycle, so there are two output pulses for every input cycle; hence the output frequency is twice the input frequency.</p>
+</details>
+
+</div>
+
+<!-- ============ EXPERIMENT 9 VIVA ============ -->
+
+<div class="viva-tab-panel" id="viva9">
+<h3>Experiment 9 — LC Filter Circuit</h3>
+
+<details class="qa">
+<summary>Q1. What is a filter circuit, and why is it needed after a rectifier?</summary>
+<p class="ans"><b>Ans:</b> A filter is a circuit connected between the rectifier and the load that passes the wanted DC component and attenuates the unwanted AC component (ripple) present in the rectifier's pulsating DC output, giving a smoother, nearly steady DC voltage.</p>
+</details>
+
+<details class="qa">
+<summary>Q2. What is meant by ripple?</summary>
+<p class="ans"><b>Ans:</b> Ripple is the unwanted AC component that remains superimposed on the DC component in a rectifier's output. For a full wave rectifier, the ripple frequency is twice the input (mains) frequency.</p>
+</details>
+
+<details class="qa">
+<summary>Q3. Why is the inductor connected in series and the capacitor in shunt in an LC filter?</summary>
+<p class="ans"><b>Ans:</b> An inductor offers high reactance to the ripple frequency but almost no opposition to DC, so it is placed in series to block the ripple while passing DC. A capacitor offers very low reactance to the ripple but infinite reactance to DC, so it is placed in shunt (parallel) with the load to bypass the ripple around the load.</p>
+</details>
+
+<details class="qa">
+<summary>Q4. Write the reactance formulae for an inductor and a capacitor, and state how each varies with frequency.</summary>
+<p class="ans"><b>Ans:</b> Inductive reactance X<sub>L</sub> = 2πfL, which increases with frequency. Capacitive reactance X<sub>C</sub> = 1 / (2πfC), which decreases with frequency. This is why the inductor blocks the (higher-frequency) ripple better than DC, and the capacitor bypasses the ripple better than it bypasses DC.</p>
+</details>
+
+<details class="qa">
+<summary>Q5. Explain the working of an LC filter.</summary>
+<p class="ans"><b>Ans:</b> The DC component passes through the series inductor L with little loss. The ripple faces a high reactance in L and, after it, a low reactance in the shunt capacitor C, so most of the ripple is dropped across L and bypassed by C, leaving only a small ripple across the load resistor R<sub>L</sub>.</p>
+</details>
+
+<details class="qa">
+<summary>Q6. What is meant by voltage regulation, and why does the LC filter have good regulation?</summary>
+<p class="ans"><b>Ans:</b> Voltage regulation describes how much the DC output voltage changes as the load current changes; good regulation means the output stays nearly constant. The inductor in an LC filter keeps the current nearly continuous and the output close to the average rectified value regardless of load current, so the LC filter has good regulation.</p>
+</details>
+
+<details class="qa">
+<summary>Q7. What is the approximate DC output voltage of an ideal LC filter, in terms of Vm?</summary>
+<p class="ans"><b>Ans:</b> Since the inductor is the first element after the rectifier, the DC output of an ideal LC filter is close to the average value of the full wave rectified voltage, about 0.636 V<sub>m</sub>.</p>
+</details>
+
+<details class="qa">
+<summary>Q8. Why must the electrolytic capacitor be connected with correct polarity, and what happens if it is reversed?</summary>
+<p class="ans"><b>Ans:</b> An electrolytic capacitor is polarised; connecting it with the wrong polarity breaks down its internal dielectric oxide layer, which can make it overheat, leak or even burst. Its positive terminal must face the rectifier (higher potential) side.</p>
+</details>
+
+<details class="qa">
+<summary>Q9. Why should you wait before touching the circuit after switching off the supply?</summary>
+<p class="ans"><b>Ans:</b> The capacitor stores charge and remains at a significant voltage for some time even after the supply is switched off, so touching the circuit immediately can give an electric shock. Time must be allowed for it to discharge through the load resistor.</p>
+</details>
+
+<details class="qa">
+<summary>Q10. What is one advantage of an LC filter over a simple capacitor (shunt capacitor only) filter?</summary>
+<p class="ans"><b>Ans:</b> The series inductor keeps the diode and capacitor charging current smoother and limits the peak surge current through the diodes, and the output voltage stays closer to constant (better regulation) as the load current changes, compared with a filter using only a shunt capacitor.</p>
+</details>
+
+</div>
+
+<!-- ============ EXPERIMENT 10 VIVA ============ -->
+
+<div class="viva-tab-panel" id="viva10">
+<h3>Experiment 10 — CLC (π) Filter Circuit</h3>
+
+<details class="qa">
+<summary>Q1. What is a CLC (π) filter? Why is it called a π filter?</summary>
+<p class="ans"><b>Ans:</b> A CLC filter uses two capacitors, C1 and C2, with an inductor L connected in series between them: C1 across the rectifier output, L in series, and C2 across the load. The layout of these three components resembles the shape of the Greek letter π, which gives the filter its name.</p>
+</details>
+
+<details class="qa">
+<summary>Q2. Explain the working of the CLC filter.</summary>
+<p class="ans"><b>Ans:</b> The first capacitor C1 charges to nearly the peak of the rectified voltage and discharges slowly through the load, removing a large part of the ripple and raising the DC output close to V<sub>m</sub>. The remaining ripple then faces the high reactance of the series inductor L, and the second capacitor C2 bypasses what little ripple is left, so the output across the load is nearly pure DC.</p>
+</details>
+
+<details class="qa">
+<summary>Q3. Compare the CLC filter with the LC filter in terms of DC output voltage.</summary>
+<p class="ans"><b>Ans:</b> Because the CLC filter has a capacitor (C1) directly across the rectifier output, its DC output voltage is close to the peak value V<sub>m</sub>, which is higher than the LC filter's DC output of about 0.636 V<sub>m</sub> (the average rectified value).</p>
+</details>
+
+<details class="qa">
+<summary>Q4. Why is capacitor C1 connected directly across the rectifier output?</summary>
+<p class="ans"><b>Ans:</b> Connecting C1 directly across the rectifier output lets it charge to nearly the peak voltage of each pulse and hold that charge as the rectified voltage falls, which removes a large part of the ripple at the very first stage and raises the average output voltage.</p>
+</details>
+
+<details class="qa">
+<summary>Q5. Why is the CLC filter used only for small load currents?</summary>
+<p class="ans"><b>Ans:</b> Its voltage regulation is poorer than that of the LC filter — the output voltage falls noticeably as the load current increases — and the diodes must supply large, short charging-current pulses to C1 each cycle, which limits the filter to applications with small load currents.</p>
+</details>
+
+<details class="qa">
+<summary>Q6. What is the function of the second capacitor C2 in the CLC filter?</summary>
+<p class="ans"><b>Ans:</b> C2 is connected across the load and offers a very low reactance to the ripple that has already passed through the series inductor L, bypassing most of it around the load, while the DC component continues to flow to the load through L.</p>
+</details>
+
+<details class="qa">
+<summary>Q7. Why do the diodes carry large, short charging-current pulses in a capacitor-input filter like the CLC filter?</summary>
+<p class="ans"><b>Ans:</b> Capacitor C1 conducts (charges) only for the brief interval near the peak of each rectified half cycle, when the rectifier voltage exceeds the capacitor's voltage, so the diodes must supply the capacitor's entire charging current in that short interval, resulting in large current pulses of short duration.</p>
+</details>
+
+<details class="qa">
+<summary>Q8. What precaution regarding the capacitors' voltage rating must be observed in this experiment?</summary>
+<p class="ans"><b>Ans:</b> The electrolytic capacitors C1 and C2 must be connected with correct polarity (+ terminal towards the rectifier side) and must have a voltage rating higher than the peak voltage expected in the circuit, to avoid dielectric breakdown.</p>
+</details>
+
+<details class="qa">
+<summary>Q9. What is voltage regulation, and why is it poorer for the CLC filter than for the LC filter?</summary>
+<p class="ans"><b>Ans:</b> Voltage regulation describes how much the DC output changes with load current. In the CLC filter the output depends heavily on capacitor C1 charging near the peak voltage, and this peak charge falls off more as load current increases, so its regulation is poorer than the LC filter, where the series inductor keeps the current, and hence the output, steadier.</p>
+</details>
+
+<details class="qa">
+<summary>Q10. For the filtered output of a CLC filter, what do Vpp and Vm represent as read on the DSO?</summary>
+<p class="ans"><b>Ans:</b> V<sub>pp</sub> is the peak-to-peak ripple voltage remaining on the DC output (the difference between its highest and lowest values), and V<sub>m</sub> is the maximum (peak) value reached by the output waveform.</p>
+</details>
+
+</div>
+
+<!-- ============ EXPERIMENT 11 VIVA ============ -->
+
+<div class="viva-tab-panel" id="viva11">
+<h3>Experiment 11 — Logic Gates &amp; Truth Tables</h3>
+
+<details class="qa">
+<summary>Q1. What is a logic gate?</summary>
+<p class="ans"><b>Ans:</b> A logic gate is an electronic circuit with one or more inputs and only one output, where each input and the output can be in one of two states, HIGH (logic 1) or LOW (logic 0), related by a fixed logical rule that gives the gate its name.</p>
+</details>
+
+<details class="qa">
+<summary>Q2. How many rows does the truth table of a gate with n inputs have?</summary>
+<p class="ans"><b>Ans:</b> A gate with n inputs has 2<sup>n</sup> rows in its truth table, since every input can independently be 0 or 1. A 2-input gate therefore has 4 rows and a 1-input gate (like NOT) has 2 rows.</p>
+</details>
+
+<details class="qa">
+<summary>Q3. Write the Boolean expressions of the AND, NAND, NOR, XOR and XNOR gates.</summary>
+<p class="ans"><b>Ans:</b> AND: Y = A · B. NAND: Y = (A · B)′. NOR: Y = (A + B)′. XOR: Y = A ⊕ B. XNOR: Y = (A ⊕ B)′.</p>
+</details>
+
+<details class="qa">
+<summary>Q4. What does the small circle (bubble) at the output of a gate symbol represent?</summary>
+<p class="ans"><b>Ans:</b> The bubble represents inversion (a NOT operation) applied to the output of the gate it is attached to. For example, the NAND symbol is the AND symbol with a bubble, meaning its output is the inverse of the AND output.</p>
+</details>
+
+<details class="qa">
+<summary>Q5. What is the relation between the NAND gate and the AND and NOT gates?</summary>
+<p class="ans"><b>Ans:</b> A NAND gate is logically equivalent to an AND gate followed by a NOT gate; its output is 0 only when both inputs are 1, and 1 otherwise — the exact complement of the AND gate's output.</p>
+</details>
+
+<details class="qa">
+<summary>Q6. Why are NAND and NOR called universal gates?</summary>
+<p class="ans"><b>Ans:</b> Any other basic logic gate — AND, OR or NOT — and hence any digital circuit, can be built using only NAND gates, or only NOR gates. This makes them "universal", which is useful because only one type of gate IC needs to be stocked and manufactured.</p>
+</details>
+
+<details class="qa">
+<summary>Q7. What is the difference between the XOR and XNOR gates?</summary>
+<p class="ans"><b>Ans:</b> The XOR gate output is 1 only when its two inputs are different, and 0 when they are the same. The XNOR gate does the exact opposite: its output is 1 only when both inputs are the same, and 0 when they are different; it is simply an XOR gate followed by inversion.</p>
+</details>
+
+<details class="qa">
+<summary>Q8. For what reason is the XOR gate also called a "difference detector" or "inequality detector"?</summary>
+<p class="ans"><b>Ans:</b> Its output is HIGH only when the two inputs disagree (one is 0 and the other is 1), so it effectively signals whether its two inputs are different, which is why it is used to compare bits and in circuits like half-adders.</p>
+</details>
+
+<details class="qa">
+<summary>Q9. How is the NOT gate different from the other gates studied in this experiment?</summary>
+<p class="ans"><b>Ans:</b> The NOT gate has only one input and one output, unlike the other gates (AND, NAND, NOR, XOR, XNOR) covered in this experiment which each have two inputs. Its output is simply the complement of its single input.</p>
+</details>
+
+<details class="qa">
+<summary>Q10. In the Virtual Labs Truth Table Simulator used in this experiment, what does the "Remarks" column show?</summary>
+<p class="ans"><b>Ans:</b> After the student enters the predicted Boolean output for a given input combination and clicks "Check", the simulator compares it with the correct value and shows a remark (such as Correct or Incorrect) in that column, confirming whether the predicted truth table entry matches the actual behaviour of the gate.</p>
+</details>
+
+</div>
+
+<!-- ============ EXPERIMENT 12 VIVA ============ -->
+
+<div class="viva-tab-panel" id="viva12">
+<h3>Experiment 12 — 8085 Microprocessor</h3>
+
+<details class="qa">
+<summary>Q1. What is a microprocessor? What is the data bus width of the 8085?</summary>
+<p class="ans"><b>Ans:</b> A microprocessor is a single IC that contains the arithmetic, logic and control circuitry needed to fetch, decode and execute instructions, acting as the central processing unit of a computer or embedded system. The 8085 is an 8-bit microprocessor, so its data bus handles 8 bits of data at a time.</p>
+</details>
+
+<details class="qa">
+<summary>Q2. How many memory locations can the 8085 address, and why?</summary>
+<p class="ans"><b>Ans:</b> The 8085 has a 16-bit address bus, so it can address 2<sup>16</sup> = 65,536 (64 K) memory locations, since each unique combination of the 16 address lines selects one location.</p>
+</details>
+
+<details class="qa">
+<summary>Q3. What are AD7–AD0, and why are they multiplexed?</summary>
+<p class="ans"><b>Ans:</b> AD7–AD0 are the lower eight address/data lines, multiplexed (shared) between the lower-order address bits and the 8-bit data bus to save pins on the 40-pin package. At the start of a machine cycle they carry the address, and afterwards they carry the data.</p>
+</details>
+
+<details class="qa">
+<summary>Q4. What is the function of the ALE signal?</summary>
+<p class="ans"><b>Ans:</b> ALE (Address Latch Enable) goes high when the multiplexed bus AD7–AD0 is carrying the lower-order address, signalling external latching circuitry to latch (store) that address before the bus switches over to carrying data.</p>
+</details>
+
+<details class="qa">
+<summary>Q5. What is the function of the Arithmetic Logic Unit (ALU) in the 8085?</summary>
+<p class="ans"><b>Ans:</b> The ALU performs all arithmetic operations (addition, subtraction, increment, decrement) and logical operations (AND, OR, XOR, complement, compare, rotate) on 8-bit data, using the accumulator and the temporary register as its operand sources.</p>
+</details>
+
+<details class="qa">
+<summary>Q6. Name the five flags in the 8085 flag register and state which bits of the flag register they occupy.</summary>
+<p class="ans"><b>Ans:</b> The five flags are Sign (S, bit D7), Zero (Z, bit D6), Auxiliary Carry (AC, bit D4), Parity (P, bit D2) and Carry (CY, bit D0). The remaining bits, D5, D3 and D1, are unused.</p>
+</details>
+
+<details class="qa">
+<summary>Q7. What is the difference between the RD̅ and WR̅ signals?</summary>
+<p class="ans"><b>Ans:</b> Both are active-low control signals. RD̅ going low indicates that the selected memory or I/O device is to be read (data flows into the 8085), while WR̅ going low indicates that the data on the bus is to be written into the selected memory or I/O location (data flows out of the 8085).</p>
+</details>
+
+<details class="qa">
+<summary>Q8. What are the HOLD and HLDA signals used for?</summary>
+<p class="ans"><b>Ans:</b> HOLD is an input through which another bus master (such as a DMA controller) requests control of the address and data buses. HLDA (Hold Acknowledge) is the 8085's output signal that grants the request, after which the 8085 releases the buses to the requesting device.</p>
+</details>
+
+<details class="qa">
+<summary>Q9. What are the SID and SOD lines used for?</summary>
+<p class="ans"><b>Ans:</b> SID (Serial Input Data) and SOD (Serial Output Data) are the 8085's serial I/O lines. The bit present on SID is loaded into the accumulator (bit D7) when the RIM instruction is executed, and SOD is set to the required logic level by executing the SIM instruction.</p>
+</details>
+
+<details class="qa">
+<summary>Q10. Why is TRAP considered the highest-priority and non-maskable interrupt of the 8085?</summary>
+<p class="ans"><b>Ans:</b> TRAP cannot be disabled (masked) by software, unlike the other interrupts (RST 7.5, RST 6.5, RST 5.5, INTR), so it always interrupts the processor regardless of the interrupt-enable status. It is reserved for critical conditions, such as power failure, that must never be ignored.</p>
+</details>
+
+<details class="qa">
+<summary>Q11. Name the general-purpose register pairs of the 8085 and their main use.</summary>
+<p class="ans"><b>Ans:</b> The registers B, C, D, E, H and L can each be used singly (8-bit) or combined into the 16-bit pairs BC, DE and HL. The HL pair is especially used to hold a 16-bit memory address for indirect addressing.</p>
+</details>
+
+<details class="qa">
+<summary>Q12. Give two applications of microprocessor-based systems.</summary>
+<p class="ans"><b>Ans:</b> Microprocessor-based systems are used in traffic light controllers and industrial process controllers (such as temperature and speed control), and in digital and medical instruments, for example to measure and display temperature or blood pressure.</p>
+</details>
 
 </div>
 
