@@ -582,22 +582,37 @@ The 8085 can perform serial data input or output, one bit at a time, using two d
 <tr><td><b>5. Implied</b></td><td>The operand is implicit in the opcode; no operand is written.</td><td><code>CMA</code><br><code>RAL</code></td></tr>
 </table>
 
-<h3>Direct and Register Indirect Addressing</h3>
-<p>
-In <b>direct addressing</b>, <code>LDA 2050H</code> is a 3-byte instruction that contains the 16-bit address; the accumulator is loaded with the contents of memory location 2050H. In <b>register indirect addressing</b>, <code>MOV A, M</code> uses the address already held in the HL pair — here, M means the memory location addressed by HL.
-</p>
-
-<div class="bit-example">LDA 2050H     (Direct)
-A  ←  [2050H]
-
-e.g. if [2050H] = 3AH, then A = 3AH</div>
-<div class="bit-example">MOV A, M      (Register Indirect)
-HL = 2050H  →  A  ←  [HL]
-
-e.g. if [2050H] = 3AH, then A = 3AH</div>
+<h3>How Each Addressing Mode Locates the Data</h3>
+<div style="display:grid;grid-template-columns:1fr;gap:16px;margin-top:10px;">
+<div style="background:#F8FBFF;border:1px solid #DCE5F0;border-radius:12px;padding:14px 14px 10px;">
+<p style="font-weight:bold;color:#0B4AA2;margin-bottom:4px;">1. Immediate — <code>MVI B, 32H</code></p>
+<svg viewBox="0 0 620 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram for MVI B, 32H: Instruction (data 32H is inside it) to Register B (B = 32H)" style="width:100%;max-width:620px;height:auto;display:block;margin:0 auto;font-family:Arial,Helvetica,sans-serif"><text x="310.0" y="26" text-anchor="middle" font-family="Courier New,monospace" font-size="18" font-weight="bold" fill="#0B4AA2">MVI B, 32H</text><rect x="110.0" y="48" width="170" height="78" rx="10" fill="#FFFFFF" stroke="#0B4AA2" stroke-width="1.5"/><text x="195.0" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#17345E">Instruction</text><text x="195.0" y="105" text-anchor="middle" font-size="14" fill="#17345E">data 32H is inside it</text><path d="M288.0 87.0 H326.0 M318.0 80.0 L330.0 87.0 L318.0 94.0" fill="none" stroke="#2196F3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="340.0" y="48" width="170" height="78" rx="10" fill="#EAF4FF" stroke="#0B4AA2" stroke-width="1.5"/><text x="425.0" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#17345E">Register B</text><text x="425.0" y="105" text-anchor="middle" font-size="14" fill="#17345E">B = 32H</text></svg>
+<p style="font-size:14px;margin-top:4px;">The data 32H is part of the instruction and is loaded directly into register B. <b>B ← 32H.</b></p>
+</div>
+<div style="background:#F8FBFF;border:1px solid #DCE5F0;border-radius:12px;padding:14px 14px 10px;">
+<p style="font-weight:bold;color:#0B4AA2;margin-bottom:4px;">2. Register — <code>MOV A, B</code></p>
+<svg viewBox="0 0 620 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram for MOV A, B: Register B (B = 45H) to Accumulator (A = 45H)" style="width:100%;max-width:620px;height:auto;display:block;margin:0 auto;font-family:Arial,Helvetica,sans-serif"><text x="310.0" y="26" text-anchor="middle" font-family="Courier New,monospace" font-size="18" font-weight="bold" fill="#0B4AA2">MOV A, B</text><rect x="110.0" y="48" width="170" height="78" rx="10" fill="#FFFFFF" stroke="#0B4AA2" stroke-width="1.5"/><text x="195.0" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#17345E">Register B</text><text x="195.0" y="105" text-anchor="middle" font-size="14" fill="#17345E">B = 45H</text><path d="M288.0 87.0 H326.0 M318.0 80.0 L330.0 87.0 L318.0 94.0" fill="none" stroke="#2196F3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="340.0" y="48" width="170" height="78" rx="10" fill="#EAF4FF" stroke="#0B4AA2" stroke-width="1.5"/><text x="425.0" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#17345E">Accumulator</text><text x="425.0" y="105" text-anchor="middle" font-size="14" fill="#17345E">A = 45H</text></svg>
+<p style="font-size:14px;margin-top:4px;">The data is already in register B, which is named in the instruction. <b>A ← B.</b></p>
+</div>
+<div style="background:#F8FBFF;border:1px solid #DCE5F0;border-radius:12px;padding:14px 14px 10px;">
+<p style="font-weight:bold;color:#0B4AA2;margin-bottom:4px;">3. Direct — <code>LDA 2050H</code></p>
+<svg viewBox="0 0 620 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram for LDA 2050H: Instruction (address 2050H inside) to Memory ([2050H] = 3AH) to Accumulator (A = 3AH)" style="width:100%;max-width:620px;height:auto;display:block;margin:0 auto;font-family:Arial,Helvetica,sans-serif"><text x="310.0" y="26" text-anchor="middle" font-family="Courier New,monospace" font-size="18" font-weight="bold" fill="#0B4AA2">LDA 2050H</text><rect x="20" y="48" width="160" height="78" rx="10" fill="#FFFFFF" stroke="#0B4AA2" stroke-width="1.5"/><text x="100" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#17345E">Instruction</text><text x="100" y="105" text-anchor="middle" font-size="14" fill="#17345E">address 2050H inside</text><path d="M186 87 H206 M198 80 L210 87 L198 94" fill="none" stroke="#2196F3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="220" y="48" width="160" height="78" rx="10" fill="#FFFFFF" stroke="#0B4AA2" stroke-width="1.5"/><text x="300" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#17345E">Memory</text><text x="300" y="105" text-anchor="middle" font-size="14" fill="#17345E">[2050H] = 3AH</text><path d="M386 87 H406 M398 80 L410 87 L398 94" fill="none" stroke="#2196F3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="420" y="48" width="160" height="78" rx="10" fill="#EAF4FF" stroke="#0B4AA2" stroke-width="1.5"/><text x="500" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#17345E">Accumulator</text><text x="500" y="105" text-anchor="middle" font-size="14" fill="#17345E">A = 3AH</text></svg>
+<p style="font-size:14px;margin-top:4px;">The 16-bit address is given in the instruction (3-byte instruction). <b>A ← [2050H].</b></p>
+</div>
+<div style="background:#F8FBFF;border:1px solid #DCE5F0;border-radius:12px;padding:14px 14px 10px;">
+<p style="font-weight:bold;color:#0B4AA2;margin-bottom:4px;">4. Register Indirect — <code>MOV A, M</code></p>
+<svg viewBox="0 0 620 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram for MOV A, M: HL pair (HL = 2050H) to Memory ([2050H] = 3AH) to Accumulator (A = 3AH)" style="width:100%;max-width:620px;height:auto;display:block;margin:0 auto;font-family:Arial,Helvetica,sans-serif"><text x="310.0" y="26" text-anchor="middle" font-family="Courier New,monospace" font-size="18" font-weight="bold" fill="#0B4AA2">MOV A, M</text><rect x="20" y="48" width="160" height="78" rx="10" fill="#FFFFFF" stroke="#0B4AA2" stroke-width="1.5"/><text x="100" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#17345E">HL pair</text><text x="100" y="105" text-anchor="middle" font-size="14" fill="#17345E">HL = 2050H</text><path d="M186 87 H206 M198 80 L210 87 L198 94" fill="none" stroke="#2196F3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="220" y="48" width="160" height="78" rx="10" fill="#FFFFFF" stroke="#0B4AA2" stroke-width="1.5"/><text x="300" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#17345E">Memory</text><text x="300" y="105" text-anchor="middle" font-size="14" fill="#17345E">[2050H] = 3AH</text><path d="M386 87 H406 M398 80 L410 87 L398 94" fill="none" stroke="#2196F3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="420" y="48" width="160" height="78" rx="10" fill="#EAF4FF" stroke="#0B4AA2" stroke-width="1.5"/><text x="500" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#17345E">Accumulator</text><text x="500" y="105" text-anchor="middle" font-size="14" fill="#17345E">A = 3AH</text></svg>
+<p style="font-size:14px;margin-top:4px;">The HL pair holds the memory address; M means the location addressed by HL. <b>A ← [HL].</b></p>
+</div>
+<div style="background:#F8FBFF;border:1px solid #DCE5F0;border-radius:12px;padding:14px 14px 10px;">
+<p style="font-weight:bold;color:#0B4AA2;margin-bottom:4px;">5. Implied — <code>CMA</code></p>
+<svg viewBox="0 0 620 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram for CMA: Accumulator (A = 55H (before)) to Accumulator (A = AAH (after CMA))" style="width:100%;max-width:620px;height:auto;display:block;margin:0 auto;font-family:Arial,Helvetica,sans-serif"><text x="310.0" y="26" text-anchor="middle" font-family="Courier New,monospace" font-size="18" font-weight="bold" fill="#0B4AA2">CMA</text><rect x="110.0" y="48" width="170" height="78" rx="10" fill="#FFFFFF" stroke="#0B4AA2" stroke-width="1.5"/><text x="195.0" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#17345E">Accumulator</text><text x="195.0" y="105" text-anchor="middle" font-size="14" fill="#17345E">A = 55H (before)</text><path d="M288.0 87.0 H326.0 M318.0 80.0 L330.0 87.0 L318.0 94.0" fill="none" stroke="#2196F3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="340.0" y="48" width="170" height="78" rx="10" fill="#EAF4FF" stroke="#0B4AA2" stroke-width="1.5"/><text x="425.0" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#17345E">Accumulator</text><text x="425.0" y="105" text-anchor="middle" font-size="14" fill="#17345E">A = AAH (after CMA)</text></svg>
+<p style="font-size:14px;margin-top:4px;">No operand is written; the accumulator is implied by the opcode, so A becomes the complement of A. <b>A ← complement of A.</b></p>
+</div>
+</div>
 
 <div class="note">
-The memory value 3AH is used only to illustrate the data movement. Here H = high-order byte and L = low-order byte of the HL pair.
+The values 32H, 45H, 55H and 3AH are used only to illustrate the data movement. In the HL pair, H = high-order byte and L = low-order byte of the HL pair.
 </div>
 
 </section>
