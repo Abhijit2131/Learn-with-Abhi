@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 6 | 8085 Microprocessor</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#F4F8FC;
+color:#17345E;
+line-height:1.7;
+}
+
+/* Header */
+
+header{
+background:linear-gradient(135deg,#0B4AA2,#2196F3);
+color:white;
+padding:22px 8%;
+}
+
+header h1{
+font-size:34px;
+margin-bottom:5px;
+}
+
+header p{
+opacity:.95;
+}
+
+/* Layout */
+
+.container{
+width:92%;
+margin:30px auto;
+display:grid;
+grid-template-columns:260px 1fr;
+gap:25px;
+align-items:start;
+}
+
+/* Left Navigation */
+
+.toc{
+position:sticky;
+top:20px;
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 8px 18px rgba(0,0,0,.08);
+height:fit-content;
+}
+
+.toc h3{
+color:#0B4AA2;
+margin-bottom:15px;
+font-size:20px;
+}
+
+.toc a{
+display:block;
+padding:10px 12px;
+text-decoration:none;
+color:#17345E;
+border-radius:8px;
+font-size:14px;
+margin-bottom:6px;
+transition:.3s;
+}
+
+.toc a:hover{
+background:#EAF4FF;
+color:#0B4AA2;
+padding-left:18px;
+font-weight:bold;
+}
+
+/* Content */
+
+.content{
+display:flex;
+flex-direction:column;
+gap:25px;
+}
+
+.section{
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.section h2{
+color:#0B4AA2;
+border-left:5px solid #2196F3;
+padding-left:12px;
+margin-bottom:15px;
+}
+
+.section h3{
+color:#0B4AA2;
+margin-top:22px;
+margin-bottom:10px;
+font-size:18px;
+}
+
+.definition{
+background:#EAF4FF;
+padding:18px;
+border-left:6px solid #0B4AA2;
+border-radius:10px;
+margin:18px 0;
+}
+
+.note{
+background:#FFF8E6;
+padding:15px;
+border-left:5px solid orange;
+border-radius:8px;
+margin-top:15px;
+}
+
+.diagram-img{
+max-width:100%;
+height:auto;
+object-fit:contain;
+display:block;
+margin:20px auto;
+border:1px solid #E3EAF4;
+border-radius:12px;
+box-shadow:0 4px 14px rgba(0,0,0,.06);
+}
+
+.fig-caption{
+text-align:center;
+font-size:13px;
+color:#64748B;
+margin-top:-6px;
+margin-bottom:10px;
+}
+
+.comparison{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+font-size:15px;
+}
+
+.comparison th{
+background:#0B4AA2;
+color:white;
+padding:14px;
+}
+
+.comparison td{
+border:1px solid #DCE5F0;
+padding:14px;
+vertical-align:top;
+}
+
+.comparison tr:nth-child(even){
+background:#F8FBFF;
+}
+
+.bit-table{
+width:100%;
+border-collapse:collapse;
+margin-top:16px;
+font-size:14px;
+text-align:center;
+}
+
+.bit-table th, .bit-table td{
+border:1px solid #DCE5F0;
+padding:10px 6px;
+}
+
+.bit-table th{
+background:#0B4AA2;
+color:white;
+}
+
+.bit-example{
+background:#F0FDF4;
+border:1px solid #BBF7D0;
+border-radius:10px;
+padding:12px 18px;
+font-family:'Courier New',monospace;
+font-size:15px;
+white-space:pre;
+display:inline-block;
+margin:10px 10px 0 0;
+}
+
+/* Footer */
+
+footer{
+text-align:center;
+padding:30px;
+color:#64748B;
+font-size:14px;
+}
+
+/* Mobile */
+
+@media(max-width:900px){
+
+.container{
+grid-template-columns:1fr;
+}
+
+.toc{
+position:relative;
+top:0;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>UNIT 6 : 8085 Microprocessor</h1>
+<p>Fundamentals of Electrical &amp; Electronics Engineering</p>
+</header>
+
+<div class="container">
+
+<!-- LEFT PALETTE -->
+
+<aside class="toc">
+
+<h3>📘 Unit 6 Contents</h3>
+
+<a href="#mp-intro">6.1 Introduction &amp; Salient Features</a>
+<a href="#mp-block-diagram">6.2 Functional Block Diagram</a>
+<a href="#mp-alu-flags">6.3 ALU, Accumulator &amp; Flag Register</a>
+<a href="#mp-registers">6.4 Register Organization</a>
+<a href="#mp-buses">6.5 System Bus — Data, Address &amp; Control</a>
+<a href="#mp-interrupts">6.6 Interrupt Control &amp; Serial I/O</a>
+<a href="#mp-pin-diagram">6.7 Pin Diagram &amp; Pin Description</a>
+<a href="#mp-applications">6.8 Applications of Microprocessor</a>
+
+<hr style="margin:14px 0;">
+
+<a href="unit4.html">⬅ Unit 4 – Transistors</a>
+<a href="../practical/index.html#exp12">🔬 Experiment 12 – 8085 Study</a>
+<a href="../index.html">🏠 Back to Home</a>
+
+</aside>
+
+<!-- RIGHT CONTENT -->
+
+<div class="content">
+
+<!-- Introduction -->
+<section class="section" id="mp-intro">
+
+<h2>6.1 Introduction &amp; Salient Features</h2>
+
+<p>
+The word <b>microprocessor</b> comes from the combination of "micro" and "processor". A processor is a device that processes — in this context, it processes numbers, specifically binary numbers, 0's and 1's.
+</p>
+
+<div class="definition">
+<b>Definition:</b> The microprocessor is a programmable device that takes in numbers, performs on them arithmetic or logical operations according to the program stored in memory, and then produces other numbers as a result.
+</div>
+
+<h3>Salient Features of the 8085 Microprocessor</h3>
+<ul style="margin:10px 0 0 22px;">
+<li>It is an <b>8-bit microprocessor</b>, i.e. it can accept, process or provide 8-bit data simultaneously.</li>
+<li>It operates on a single <b>+5 V</b> power supply connected at V<sub>CC</sub>; the power supply ground is connected to V<sub>SS</sub>.</li>
+<li>It has <b>16-bit address lines</b> (A0–A15) to point to memory locations, and hence can address up to 2<sup>16</sup> = 65,536 bytes (64 KB) of memory.</li>
+<li>It has <b>40 pins</b>, enclosed in a 40-pin DIP (Dual In-line Package).</li>
+<li>It can operate with a <b>3 MHz</b> clock frequency, using a 6 MHz crystal.</li>
+<li>It is <b>8080 upward compatible</b>.</li>
+<li>It has a <b>16-bit Program Counter (PC)</b> and a <b>16-bit Stack Pointer (SP)</b>.</li>
+<li>It provides 1 accumulator, a flag register, and six 8-bit general purpose registers arranged in pairs: <b>BC, DE, HL</b>.</li>
+<li>It performs arithmetic and logical operations through its ALU.</li>
+<li>It provides status and advanced control signals, and has an <b>on-chip clock generator</b>.</li>
+<li>It has a <b>serial input/output</b> port (SID, SOD).</li>
+<li>It can be used to implement (interface) 3-chip microcomputer systems using peripheral ICs such as <b>8155, 8255</b> and <b>8355</b>.</li>
+</ul>
+
+</section>
+
+<!-- Block Diagram -->
+<section class="section" id="mp-block-diagram">
+
+<h2>6.2 Functional / Architectural Block Diagram</h2>
+
+<p>
+The internal architecture of the 8085 is built around an 8-bit internal data bus that connects all its functional units: the ALU, the register array, the instruction register and decoder, the timing and control unit, the interrupt control, the serial I/O control, and the address and data/address buffers.
+</p>
+
+<img class="diagram-img" style="max-width:760px" src="../assets/images/practical/exp12-block-diagram.png" alt="Functional block diagram of the 8085 microprocessor showing ALU, accumulator, temporary register, flag flip-flops, register array, instruction register and decoder, timing and control unit, interrupt control, serial I/O control, address buffer and data/address buffer connected by the 8-bit internal bus">
+<p class="fig-caption">Fig 6.1 — Functional/architectural block diagram of the 8085 microprocessor</p>
+
+<div class="note">
+This block diagram is the same one used in <b>Experiment 12</b> of the Practical Manual. Refer to it for the step-by-step description of each block.
+</div>
+
+</section>
+
+<!-- ALU, Accumulator & Flags -->
+<section class="section" id="mp-alu-flags">
+
+<h2>6.3 ALU, Accumulator &amp; Flag Register</h2>
+
+<h3>Arithmetic Logic Unit (ALU)</h3>
+<p>
+The ALU performs the actual numerical and logic operations such as add, subtract, AND, OR, etc. It uses data from memory and from the accumulator to perform an operation, and always stores the result of the operation back in the accumulator. The ALU consists of the accumulator, the flag register and the temporary register.
+</p>
+
+<h3>Accumulator (Register A)</h3>
+<div class="definition">
+The accumulator is an 8-bit register that is part of the ALU. It is used to store 8-bit data and to perform arithmetic and logical operations; the result of every such operation is stored back in the accumulator. The accumulator is also identified as <b>register A</b>.
+</div>
+
+<h3>Flag Register (PSW — Program Status Word)</h3>
+<p>
+The 8085 has an 8-bit flag register, but only <b>5 of its bits are active flags</b>. Flags are flip-flops that indicate the status of the accumulator and other registers after the completion of an operation; they are set or reset according to the data condition of the result.
+</p>
+
+<table class="bit-table">
+<tr><th>D7</th><th>D6</th><th>D5</th><th>D4</th><th>D3</th><th>D2</th><th>D1</th><th>D0</th></tr>
+<tr><td><b>S</b></td><td><b>Z</b></td><td>X</td><td><b>AC</b></td><td>X</td><td><b>P</b></td><td>X</td><td><b>CY</b></td></tr>
+</table>
+<p class="fig-caption">Fig 6.2 — The 8-bit flag register (PSW) of the 8085; bits marked X are reserved and unused</p>
+
+<table class="comparison">
+<tr><th>Flag</th><th>Bit</th><th>Condition for being set</th></tr>
+<tr><td><b>S</b> (Sign Flag)</td><td>D7</td><td>Set if the result in the accumulator is negative (i.e. bit D7 of the result is 1); reset (cleared) if the number is positive.</td></tr>
+<tr><td><b>Z</b> (Zero Flag)</td><td>D6</td><td>Set if the result obtained after an operation is zero. Also set following an increment or decrement operation that results in zero.</td></tr>
+<tr><td><b>AC</b> (Auxiliary Carry)</td><td>D4</td><td>Set if there is a carry out of bit D3 into bit D4, i.e. a carry is generated from the lower nibble to the upper nibble of the accumulator result.</td></tr>
+<tr><td><b>P</b> (Parity Flag)</td><td>D2</td><td>Set if the number of 1's in the accumulator result is even; cleared if the number of 1's is odd.</td></tr>
+<tr><td><b>CY</b> (Carry Flag)</td><td>D0</td><td>Set if there is a carry out of (addition), or a borrow into (subtraction), the most significant bit of the result.</td></tr>
+</table>
+
+<p>For example, consider the addition and subtraction of two 8-bit numbers:</p>
+
+<div class="bit-example">  1011 0101
++ 0110 1100
+-----------
+1 0010 0001   → Carry = 1 (CY flag set)</div>
+<div class="bit-example">  1011 0101
+- 1100 1100
+-----------
+1 1110 1001   → Borrow = 1 (CY flag set)</div>
+
+<div class="note">
+<b>Instruction register and decoder:</b> these are also part of the ALU. When an instruction is fetched from memory, it is loaded into the instruction register. The instruction decoder then decodes it and establishes the sequence of events the <b>timing and control unit</b> must generate to execute it — this unit produces all the timing and control signals for every operation and synchronises the microprocessor with the clock.
+</div>
+
+</section>
+
+<!-- Register Organization -->
+<section class="section" id="mp-registers">
+
+<h2>6.4 Register Organization</h2>
+
+<p>
+The register unit of the 8085 consists of six general-purpose 8-bit data registers — <b>B, C, D, E, H, L</b> — two 16-bit address registers (the Program Counter and the Stack Pointer), an increment/decrement address latch, and a multiplexer (MUX).
+</p>
+
+<ul style="margin:10px 0 0 22px;">
+<li>The six general-purpose registers store 8-bit data, and can be combined into the 16-bit register pairs <b>BC, DE</b> and <b>HL</b> to perform 16-bit operations. The <b>H &amp; L</b> pair is frequently used as a data pointer, holding a 16-bit memory address.</li>
+</ul>
+
+<h3>Stack Pointer (SP)</h3>
+<div class="definition">
+SP is a 16-bit register used to point to the address of the data stored in the stack memory — it always indicates the top of the stack. The stack is a special area of memory used to hold data that will be retrieved soon, and it is accessed in a <b>Last In First Out (LIFO)</b> fashion.
+</div>
+
+<h3>Program Counter (PC)</h3>
+<div class="definition">
+PC is a 16-bit register used to point to the address of the <b>next instruction</b> to be fetched and executed. It controls the sequencing of instruction execution, and since it holds a memory address, it must be 16 bits wide.
+</div>
+
+</section>
+
+<!-- System Bus -->
+<section class="section" id="mp-buses">
+
+<h2>6.5 System Bus — Data, Address &amp; Control</h2>
+
+<h3>Data Bus</h3>
+<p>
+The data bus carries data, in binary form, between the microprocessor and other external units such as memory. It is an <b>8-bit, bidirectional</b> bus (D0–D7), so information can be sent to, and received from, memory and peripherals.
+</p>
+
+<h3>Address Bus</h3>
+<p>
+The address bus carries the address of the operand in binary form. It is a <b>16-bit, unidirectional</b> bus, which can access a maximum of 64 KB of memory locations. The higher-order 8 lines (A8–A15) are dedicated address lines, while the lower-order 8 lines are multiplexed with the data bus (to reduce the pin count), and are denoted <b>AD0–AD7</b>.
+</p>
+
+<h3>Control Bus</h3>
+<p>
+The control bus consists of various lines that have specific functions for coordinating and controlling the microprocessor's operations, such as the read/write control lines. It is partly unidirectional and partly bidirectional, and it coordinates and controls all operations of the microprocessor.
+</p>
+
+<div class="note">
+Because A0–A7 is multiplexed with the data bus, the <b>ALE (Address Latch Enable)</b> signal is used to separate the two: a positive-going pulse is generated whenever a new operation starts. While ALE is high, AD0–AD7 carries the address; once ALE goes low, the same lines carry the data.
+</div>
+
+</section>
+
+<!-- Interrupts & Serial I/O -->
+<section class="section" id="mp-interrupts">
+
+<h2>6.6 Interrupt Control &amp; Serial I/O Control</h2>
+
+<h3>Interrupt Control</h3>
+<p>
+An interrupt is a signal that suspends the routine the microprocessor is currently executing, transfers control to a subroutine, and returns to the main routine once the subroutine completes. The 8085 has five interrupt signals: <b>TRAP, RST 7.5, RST 6.5, RST 5.5</b> and <b>INTR</b>.
+</p>
+
+<table class="comparison">
+<tr><th>Interrupt</th><th>Type</th><th>Remark</th></tr>
+<tr><td>TRAP</td><td>Non-maskable</td><td>Highest priority; cannot be disabled by software. Reserved for critical conditions such as power failure.</td></tr>
+<tr><td>RST 7.5</td><td>Maskable (vectored)</td><td>Second highest priority among the restart interrupts.</td></tr>
+<tr><td>RST 6.5</td><td>Maskable (vectored)</td><td>Third priority.</td></tr>
+<tr><td>RST 5.5</td><td>Maskable (vectored)</td><td>Fourth priority.</td></tr>
+<tr><td>INTR</td><td>Maskable (non-vectored)</td><td>Lowest priority; the interrupting device itself supplies the instruction to be executed, acknowledged via INTA̅.</td></tr>
+</table>
+
+<h3>Serial I/O Control</h3>
+<p>
+The 8085 can perform serial data input or output, one bit at a time, using two dedicated signals:
+</p>
+<ul style="margin:10px 0 0 22px;">
+<li><b>SID (Serial Input Data):</b> the data on this line is loaded into the accumulator (bit D7) whenever a <b>RIM</b> instruction is executed.</li>
+<li><b>SOD (Serial Output Data):</b> this output line is set or reset as specified by the <b>SIM</b> instruction.</li>
+</ul>
+
+</section>
+
+<!-- Pin Diagram -->
+<section class="section" id="mp-pin-diagram">
+
+<h2>6.7 Pin Diagram &amp; Pin Description</h2>
+
+<img class="diagram-img" style="max-width:360px" src="../assets/images/practical/exp12-pin-diagram.png" alt="40-pin DIP pin diagram of the 8085A microprocessor with pins 1 to 20 on the left side and pins 21 to 40 on the right side, arrows showing the direction of each signal">
+<p class="fig-caption">Fig 6.3 — Pin diagram of the 8085A microprocessor (40-pin DIP)</p>
+
+<table class="comparison">
+<tr><th>Signal Group</th><th>Pins</th><th>Description</th></tr>
+<tr><td>Address bus</td><td>A15–A8</td><td>Carries the most-significant 8 bits of the memory/IO address. Unidirectional.</td></tr>
+<tr><td>Address/Data bus</td><td>AD7–AD0</td><td>Multiplexed bus: carries the least-significant 8 address bits at the start of a cycle, then carries the data.</td></tr>
+<tr><td>Control signals</td><td>RD̅, WR̅, ALE</td><td>RD̅ (active low) indicates the selected memory/IO device is to be read. WR̅ (active low) indicates the data on the bus is to be written. ALE separates the multiplexed address from the data.</td></tr>
+<tr><td>Status signals</td><td>IO/M̅, S1, S0</td><td>IO/M̅ differentiates between IO and memory operations (high = IO, low = memory). S1 &amp; S0 identify the exact type of the current machine cycle.</td></tr>
+<tr><td>Power supply</td><td>VCC, VSS</td><td>VCC is the +5 V supply; VSS is the ground reference.</td></tr>
+<tr><td>Clock signals</td><td>X1, X2, CLK OUT</td><td>A crystal connected across X1–X2 sets the internal clock frequency (internally divided by 2). CLK OUT is the system clock supplied to other connected devices.</td></tr>
+<tr><td>Interrupts</td><td>TRAP, RST 7.5, RST 6.5, RST 5.5, INTR, INTA̅</td><td>Five interrupt request inputs as described above; INTA̅ is the interrupt-acknowledgement output for INTR.</td></tr>
+<tr><td>DMA control</td><td>HOLD, HLDA</td><td>HOLD is an input by which another bus master requests the address/data buses. HLDA is the output that acknowledges the request and is reset low once HOLD is removed.</td></tr>
+<tr><td>Reset &amp; Ready</td><td>RESET IN̅, RESET OUT, READY</td><td>RESET IN̅ resets the microprocessor (sets PC to zero). RESET OUT resets all connected devices. READY, when low, makes the CPU wait until the device is ready.</td></tr>
+<tr><td>Serial I/O</td><td>SID, SOD</td><td>Serial input and output data lines, used with the RIM and SIM instructions respectively.</td></tr>
+</table>
+
+</section>
+
+<!-- Applications -->
+<section class="section" id="mp-applications">
+
+<h2>6.8 Applications of Microprocessor</h2>
+
+<ul style="margin:10px 0 0 22px;">
+<li>Used in personal computers (PCs).</li>
+<li>Used in LASER printers for good speed and automatic photocopying.</li>
+<li>Used in modems, telephones, digital telephone sets, and in air and railway reservation systems.</li>
+<li>Used in medical instruments to measure temperature and blood pressure.</li>
+<li>Used in mobile phones and televisions.</li>
+<li>Used in calculators and game machines.</li>
+<li>Used in accounting systems and data acquisition systems.</li>
+<li>Used in military applications.</li>
+<li>Used in traffic light control.</li>
+<li>Used in home appliances such as microwave ovens and washing machines.</li>
+</ul>
+
+<div class="note">
+These topics — the block diagram, pin diagram, features/characteristics and applications of the 8085 — are also covered hands-on in <b>Experiment 12</b> of the <a href="../practical/index.html#exp12">Practical Manual</a>, and are directly asked in <b>Unit 6</b> of the <a href="../question-bank.html#theory6">Important Question Bank</a>.
+</div>
+
+</section>
+
+</div>
+
+</div>
+
+<footer>
+Prepared &amp; Developed by <b>Mr. Abhijit S. Shinde</b><br>
+Learn with Abhi © 2026
+</footer>
+
+</body>
+</html>
+
